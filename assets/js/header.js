@@ -40,7 +40,14 @@ export function initHeader() {
 
   const onScroll = () => {
     header.dataset.scrolled = String(window.scrollY > 12);
+    const progress = header.querySelector("[data-progress]");
+    if (progress) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      progress.style.setProperty("--progress", ratio.toFixed(4));
+    }
   };
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
 }

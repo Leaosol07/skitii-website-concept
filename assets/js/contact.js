@@ -21,6 +21,18 @@ export function initContactForm() {
   const successName = success.querySelector("[data-success-name]");
   const resetButton = success.querySelector("[data-reset-form]");
 
+  // Partner cards pre-fill the form with the right conversation.
+  document.querySelectorAll("[data-interest]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const role = form.querySelector("#role");
+      const message = form.querySelector("#message");
+      if (role && trigger.dataset.interest) role.value = trigger.dataset.interest;
+      if (message && trigger.dataset.interestMessage && !message.value.trim()) {
+        message.value = trigger.dataset.interestMessage;
+      }
+    });
+  });
+
   const inputOf = (field) => field.querySelector("input, select, textarea");
 
   const setError = (field, hasError) => {

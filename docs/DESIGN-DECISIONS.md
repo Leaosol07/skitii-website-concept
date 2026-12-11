@@ -28,12 +28,16 @@ The existing site's strongest asset is the human mission. Its weakest points are
 
 ## 3. Information architecture of the deliverable
 
-The redesigned homepage is a single coherent page with four zones:
+The redesigned homepage is a single coherent page with eight zones:
 
 1. **Hero** – what Skitii is, who it is for, and one clear action.
-2. **The Skitii loop** – Sense, Adapt, Record.
-3. **Clinical approach** – three principles that show how the product thinks about care.
-4. **Contact** – hospital/clinical collaboration CTA and a short form.
+2. **The system** – the sensor, adaptive score and session record, with the official device-set image.
+3. **The Skitii loop** – Sense, Adapt, Record.
+4. **A founders' statement** – the human reason behind the product.
+5. **Clinical approach** – three principles that show how the product thinks about care.
+6. **Work with us** – separate paths for oncologists, hospital teams and research/investment.
+7. **Questions** – the five answers a clinician or partner asks first.
+8. **Contact** – hospital/clinical collaboration CTA and a short form.
 
 The navigation is intentionally small (How it works, Clinical approach, For hospitals) plus a persistent "Book a demo". In production I would split these into real pages with unique content, as recommended in the audit.
 
@@ -87,6 +91,10 @@ Motion is used to explain, not to decorate:
 
 Every animation is disabled or simplified under `prefers-reduced-motion`, and the reveal styles are gated behind a `.js` class so content is never hidden when JavaScript fails.
 
+**Lottie.** Two animations are authored as plain shape-layer JSON by `tools/make-lottie.mjs`: the hero signal ribbon and the Sense → Adapt → Record loop. The 168 KB Lottie player and the JSON are fetched only when an animation approaches the viewport, and animations pause when off-screen. Under reduced motion the first frame renders and nothing plays. This keeps the motion rich without putting it on the critical path.
+
+**Rive.** Rive scenes are binary `.riv` files made in the Rive editor, so they cannot be generated from code. The integration is therefore asset-driven: `assets/js/rive-slot.js` loads the runtime only when a `[data-rive-src]` element points at a real `.riv`, and `assets/rive/README.md` documents the drop-in steps. Nothing is loaded while the slot is empty, so the page stays fast and no fake animation is shipped.
+
 ## 8. Responsive strategy
 
 Mobile-first, with content-driven breakpoints:
@@ -106,7 +114,7 @@ Tested at 390, 768, 1024 and 1440 px: no horizontal overflow at any width. Text 
 | Inline SVG icons and charts | Zero image requests for the interface |
 | No hero image/video | The LCP element is text, not a 900 KB video |
 | CSS-only animation | No animation library |
-| IntersectionObserver | The hero loop stops when off-screen |
+| IntersectionObserver | The hero loop stops when off-screen; Lottie loads only when visible |
 | `font-display: swap` + preload | Text is readable immediately |
 
 Measured source weight: ~47 KB CSS, ~11 KB JS, ~71 KB fonts. A production deployment would add Brotli compression (CSS and JS should land around 10–15 KB combined) and long-lived immutable caching for fonts.
@@ -146,7 +154,7 @@ The copy follows the brand guide:
 
 - I did not copy the live site's full content into the redesign; the brief is limited to hero + How it works.
 - I did not invent hardware renders, patient photography or clinical data.
-- I did not add a heavy animation library or a framework for two sections.
+- I did not add a full animation framework: Lottie is lazy-loaded from a local player, and the Rive runtime loads only when a real `.riv` asset exists.
 - I did not make unverified medical claims to make the page sound stronger.
 - I did not modify the live website.
 
