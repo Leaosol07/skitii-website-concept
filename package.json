@@ -1,0 +1,15 @@
+{
+  "name": "skitii-website-concept",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A responsive website concept for Skitii: hero, Sense/Adapt/Record explanation, design system and audit.",
+  "scripts": {
+    "dev": "node serve.mjs",
+    "start": "node serve.mjs",
+    "check": "node tools/check.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

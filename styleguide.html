@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skitii® design system — Style guide</title>
+    <meta name="description" content="Colour, typography, spacing and component reference for the Skitii website concept." />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#142C46" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path d="M3 12h4l2-5 3.5 10 2.5-7 1.5 2H21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+    </svg>
+
+    <header class="site-header" data-header>
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="Skitii home">
+          <img class="brand__logo brand__logo--light" src="assets/img/skitii-logo-white.svg" alt="" width="44" height="42" />
+          <img class="brand__logo brand__logo--dark" src="assets/img/skitii-logo-color.png" alt="" width="44" height="42" />
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="index.html#how-it-works">How it works</a>
+          <a href="index.html#clinical">Clinical approach</a>
+          <a href="index.html#contact">For hospitals</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn--primary btn--sm" href="index.html#contact">Book a demo</a>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-button>
+            <span class="menu-toggle__box" aria-hidden="true"><span></span><span></span><span></span></span>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-menu" id="mobile-menu" hidden data-menu>
+        <nav aria-label="Mobile">
+          <a href="index.html#how-it-works">How it works</a>
+          <a href="index.html#clinical">Clinical approach</a>
+          <a href="index.html#contact">For hospitals</a>
+        </nav>
+        <a class="btn btn--primary" href="index.html#contact">Book a clinical demonstration</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="page-hero">
+        <div class="container">
+          <p class="eyebrow"><span class="pulse-dot"></span> Design system · v1.0</p>
+          <h1>One visual language, ready for the next page.</h1>
+          <p>
+            Tokens and components behind the Skitii website concept. Everything here is plain HTML and CSS,
+            with no framework or build step required.
+          </p>
+        </div>
+      </section>
+
+      <div class="container">
+        <section class="sg-section" aria-labelledby="sg-color">
+          <h2 id="sg-color">Colour</h2>
+          <p>
+            The working palette follows the candidate brand guide. The official logo keeps its original
+            artwork colours and is never recoloured. Teal is an action and emphasis colour; on white it is
+            used at the darker <code>--teal-700</code> value for accessible body-size text.
+          </p>
+          <div class="swatches">
+            <div class="swatch"><div class="swatch__color" style="background: #142c46"></div><div class="swatch__meta"><strong>Deep navy</strong>#142C46 · headings, dark surfaces</div></div>
+            <div class="swatch"><div class="swatch__color" style="background: #17a9a0"></div><div class="swatch__meta"><strong>Skitii teal</strong>#17A9A0 · actions, emphasis</div></div>
+            <div class="swatch"><div class="swatch__color" style="background: #0b756e"></div><div class="swatch__meta"><strong>Teal text</strong>#0B756E · links on light</div></div>
+            <div class="swatch"><div class="swatch__color" style="background: #e8f7f5"></div><div class="swatch__meta"><strong>Soft aqua</strong>#E8F7F5 · quiet sections</div></div>
+            <div class="swatch"><div class="swatch__color" style="background: #536477"></div><div class="swatch__meta"><strong>Slate grey</strong>#536477 · secondary text</div></div>
+            <div class="swatch"><div class="swatch__color" style="background: #071624"></div><div class="swatch__meta"><strong>Ink</strong>#071624 · hero, footer</div></div>
+            <div class="swatch"><div class="swatch__color" style="background: #ffffff; border-bottom: 1px solid #dde8e7"></div><div class="swatch__meta"><strong>White</strong>#FFFFFF · primary background</div></div>
+            <div class="swatch"><div class="swatch__color" style="background: #dde8e7"></div><div class="swatch__meta"><strong>Line</strong>#DDE8E7 · borders, dividers</div></div>
+          </div>
+        </section>
+
+        <section class="sg-section" aria-labelledby="sg-type">
+          <h2 id="sg-type">Typography</h2>
+          <p>
+            Manrope carries the display voice; Inter carries the reading voice. Both are self-hosted variable
+            fonts with a system fallback and <code>font-display: swap</code>.
+          </p>
+          <div style="margin-top: 26px">
+            <div class="type-row">
+              <span class="type-row__label">Display / 700</span>
+              <div class="type-row__sample sg-display">Music that listens.</div>
+            </div>
+            <div class="type-row">
+              <span class="type-row__label">Heading 2 / 700</span>
+              <div class="type-row__sample sg-h2">Sense. Adapt. Record.</div>
+            </div>
+            <div class="type-row">
+              <span class="type-row__label">Heading 3 / 700</span>
+              <div class="type-row__sample sg-h3">Start with the body, not a guess.</div>
+            </div>
+            <div class="type-row">
+              <span class="type-row__label">Body / 400</span>
+              <div class="type-row__sample sg-body">
+                Skitii is an investigational HRV-adaptive music therapy device designed to support anxiety
+                management in oncology care.
+              </div>
+            </div>
+            <div class="type-row">
+              <span class="type-row__label">Small / 400</span>
+              <div class="type-row__sample sg-small">Illustrative interface · Not clinical data</div>
+            </div>
+            <div class="type-row">
+              <span class="type-row__label">Eyebrow / 600</span>
+              <div class="type-row__sample eyebrow eyebrow--dark">The Skitii loop</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="sg-section" aria-labelledby="sg-space">
+          <h2 id="sg-space">Spacing &amp; layout</h2>
+          <p>A four-pixel base scale keeps rhythm predictable. The content container is capped at 1200px with a fluid gutter.</p>
+          <div class="space-scale">
+            <div><i style="width: 4px"></i><span>4px · hairline gap</span></div>
+            <div><i style="width: 8px"></i><span>8px · icon gap</span></div>
+            <div><i style="width: 12px"></i><span>12px · tight stack</span></div>
+            <div><i style="width: 16px"></i><span>16px · field gap</span></div>
+            <div><i style="width: 24px"></i><span>24px · card padding</span></div>
+            <div><i style="width: 32px"></i><span>32px · block gap</span></div>
+            <div><i style="width: 48px"></i><span>48px · section inner</span></div>
+            <div><i style="width: 64px"></i><span>64px · section breathing</span></div>
+            <div><i style="width: 96px"></i><span>96px · large break</span></div>
+          </div>
+          <div class="code-note">.container { max-width: 1200px + gutters; } · .section { padding-block: clamp(72px, 10vw, 128px); }</div>
+        </section>
+
+        <section class="sg-section" aria-labelledby="sg-components">
+          <h2 id="sg-components">Components</h2>
+          <p>Reusable patterns used across the hero, the adaptive-loop section and the contact area.</p>
+          <div class="component-grid">
+            <div class="demo-card">
+              <h3>Buttons</h3>
+              <div class="demo-row">
+                <a class="btn btn--primary" href="#sg-components">Primary <svg aria-hidden="true"><use href="#i-arrow" /></svg></a>
+                <a class="btn btn--secondary" href="#sg-components">Secondary</a>
+                <a class="btn btn--ghost" href="#sg-components">Ghost</a>
+                <a class="btn btn--primary btn--sm" href="#sg-components">Small</a>
+              </div>
+            </div>
+            <div class="demo-card">
+              <h3>Buttons on dark</h3>
+              <div class="demo-surface demo-surface--dark">
+                <div class="demo-row">
+                  <a class="btn btn--primary" href="#sg-components">Primary</a>
+                  <a class="btn btn--ghost-light" href="#sg-components">Ghost light</a>
+                </div>
+              </div>
+            </div>
+            <div class="demo-card">
+              <h3>Chips &amp; status</h3>
+              <div class="demo-surface demo-surface--dark" style="display: flex; gap: 10px; flex-wrap: wrap">
+                <span class="chip chip--teal">▲ 6 ms</span>
+                <span class="chip">Live</span>
+                <span class="chip chip--light">Saved</span>
+              </div>
+            </div>
+            <div class="demo-card">
+              <h3>Metric card</h3>
+              <div class="viz" style="box-shadow: none">
+                <div class="viz__head"><span class="viz__title">Session record</span><span class="chip chip--light">Saved</span></div>
+                <div class="viz__summary">
+                  <div><span>Duration</span><strong>24:10</strong></div>
+                  <div><span>Adaptations</span><strong>148</strong></div>
+                  <div><span>Avg. RMSSD</span><strong>39 ms</strong></div>
+                </div>
+              </div>
+            </div>
+            <div class="demo-card">
+              <h3>Form field on dark</h3>
+              <div class="demo-surface demo-surface--dark">
+                <div class="field">
+                  <label for="sg-email">Work email</label>
+                  <input id="sg-email" type="email" placeholder="name@hospital.org" />
+                </div>
+              </div>
+            </div>
+            <div class="demo-card">
+              <h3>Check list</h3>
+              <ul class="check-list">
+                <li><svg aria-hidden="true"><use href="#i-check" /></svg> Beat-to-beat input</li>
+                <li><svg aria-hidden="true"><use href="#i-check" /></svg> HRV and RMSSD in real time</li>
+                <li><svg aria-hidden="true"><use href="#i-check" /></svg> No manual input</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section class="sg-section" aria-labelledby="sg-motion">
+          <h2 id="sg-motion">Motion &amp; accessibility</h2>
+          <ul class="check-list">
+            <li><svg aria-hidden="true"><use href="#i-check" /></svg> Motion is subtle and decorative; content never depends on it.</li>
+            <li><svg aria-hidden="true"><use href="#i-check" /></svg> Every animation respects <code>prefers-reduced-motion: reduce</code>.</li>
+            <li><svg aria-hidden="true"><use href="#i-check" /></svg> Colour contrast targets WCAG 2.2 AA for text and UI.</li>
+            <li><svg aria-hidden="true"><use href="#i-check" /></svg> Tabs follow the WAI-ARIA pattern with arrow-key support.</li>
+            <li><svg aria-hidden="true"><use href="#i-check" /></svg> Focus is always visible with a three-pixel teal ring.</li>
+          </ul>
+        </section>
+
+        <section class="sg-section" aria-labelledby="sg-language" style="border-bottom: 0">
+          <h2 id="sg-language">Clinical language</h2>
+          <p>Use investigational, evidence-conscious wording. HRV is a signal for adaptation, not a diagnosis of emotion.</p>
+          <div class="component-grid">
+            <div class="demo-card">
+              <h3>Use</h3>
+              <ul class="check-list">
+                <li><svg aria-hidden="true"><use href="#i-check" /></svg> “Designed to support anxiety management in oncology care.”</li>
+                <li><svg aria-hidden="true"><use href="#i-check" /></svg> “Investigational device; regulatory licensing in progress.”</li>
+                <li><svg aria-hidden="true"><use href="#i-check" /></svg> “HRV guides music adaptation.”</li>
+              </ul>
+            </div>
+            <div class="demo-card">
+              <h3>Avoid</h3>
+              <ul style="display: grid; gap: 10px; padding-left: 18px; color: var(--slate-600); font-size: 0.9375rem">
+                <li>“Proven to cure anxiety.”</li>
+                <li>“FDA approved” (unless substantiated by an approved source).</li>
+                <li>“Reads the patient's emotions.”</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img class="footer-brand__logo" src="assets/img/skitii-logo-white.svg" alt="Skitii" width="48" height="46" />
+            <p>Investigational HRV-adaptive music therapy designed to support anxiety management in oncology care.</p>
+            <span class="footer-tag"><span class="pulse-dot" aria-hidden="true"></span> Mindful Gurukul Private Limited</span>
+          </div>
+          <div class="footer-col">
+            <h3>Explore</h3>
+            <ul class="footer-links">
+              <li><a href="index.html#how-it-works">How it works</a></li>
+              <li><a href="index.html#clinical">Clinical approach</a></li>
+              <li><a href="index.html#contact">For hospitals</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Assessment</h3>
+            <ul class="footer-links">
+              <li><a href="audit.html">Website audit</a></li>
+              <li><a href="concept-b.html">Alternate hero</a></li>
+              <li><a href="index.html">Primary hero</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Contact</h3>
+            <ul class="footer-links">
+              <li><a href="mailto:hello@skitii.com">hello@skitii.com</a></li>
+              <li><a href="https://skitii.com/privacy-policy/" rel="noopener">Privacy policy</a></li>
+              <li><span>Mumbai, India</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Mindful Gurukul Private Limited. All rights reserved.</span>
+          <span class="footer-legal"><span>Skitii® is a registered trademark.</span><span>Assessment concept · Not the live site.</span></span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="assets/js/main.js"></script>
+  </body>
+</html>

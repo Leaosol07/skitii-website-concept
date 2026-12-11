@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skitii® — HRV-adaptive music therapy for oncology | Mindful Gurukul</title>
+    <meta
+      name="description"
+      content="Skitii is an investigational HRV-adaptive music therapy device designed to support anxiety management in oncology care. See how the Sense, Adapt, Record loop works."
+    />
+    <meta name="author" content="Mindful Gurukul Private Limited" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#142C46" />
+    <link rel="canonical" href="https://skitii.com/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Skitii®" />
+    <meta property="og:title" content="Skitii® — Music that listens to the body" />
+    <meta
+      property="og:description"
+      content="An investigational HRV-adaptive music therapy device designed to support anxiety management in oncology care."
+    />
+    <meta property="og:url" content="https://skitii.com/" />
+    <meta property="og:image" content="assets/img/og-skitii.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Skitii — HRV-adaptive music therapy for oncology care" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Skitii® — Music that listens to the body" />
+    <meta
+      name="twitter:description"
+      content="An investigational HRV-adaptive music therapy device designed to support anxiety management in oncology care."
+    />
+    <meta name="twitter:image" content="assets/img/og-skitii.png" />
+
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="assets/img/skitii-logo-color.png" />
+
+    <link
+      rel="preload"
+      href="assets/fonts/manrope-latin-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/inter-latin-var.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://skitii.com/#organization",
+            "name": "Mindful Gurukul Private Limited",
+            "alternateName": "Skitii",
+            "url": "https://skitii.com",
+            "email": "hello@skitii.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": "Mumbai",
+              "addressRegion": "Maharashtra",
+              "addressCountry": "IN"
+            }
+          },
+          {
+            "@type": "MedicalWebPage",
+            "@id": "https://skitii.com/#webpage",
+            "url": "https://skitii.com",
+            "name": "Skitii® — HRV-adaptive music therapy for oncology",
+            "description": "Skitii is an investigational HRV-adaptive music therapy device designed to support anxiety management in oncology care.",
+            "isPartOf": { "@id": "https://skitii.com/#website" },
+            "about": {
+              "@type": "MedicalDevice",
+              "name": "Skitii",
+              "description": "Investigational device that measures heart-rate variability and generates adaptive instrumental music intended to support anxiety management during cancer treatment.",
+              "manufacturer": { "@id": "https://skitii.com/#organization" },
+              "medicalSpecialty": "Oncology"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://skitii.com/#website",
+            "url": "https://skitii.com",
+            "name": "Skitii®",
+            "publisher": { "@id": "https://skitii.com/#organization" },
+            "inLanguage": "en"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Reusable icon sprite -->
+    <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24">
+        <path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7" />
+        <path d="M12 10.5V17M12 7.5v.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path d="M3 12h4l2-5 3.5 10 2.5-7 1.5 2H21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-music" viewBox="0 0 24 24">
+        <path d="M9 18V6l10-2v12M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3Zm10-2a3 3 0 1 1-3-3 3 3 0 0 1 3 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-record" viewBox="0 0 24 24">
+        <rect x="4" y="3.5" width="16" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+        <path d="M8 8.5h8M8 12h8M8 15.5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+        <path d="m4.5 7 7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24">
+        <path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11Z" fill="none" stroke="currentColor" stroke-width="1.6" />
+        <circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6" />
+      </symbol>
+    </svg>
+
+    <header class="site-header" data-header>
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="Skitii home">
+          <img class="brand__logo brand__logo--light" src="assets/img/skitii-logo-white.svg" alt="" width="44" height="42" />
+          <img class="brand__logo brand__logo--dark" src="assets/img/skitii-logo-color.png" alt="" width="44" height="42" />
+        </a>
+
+        <nav class="nav" aria-label="Primary">
+          <a href="#how-it-works">How it works</a>
+          <a href="#clinical">Clinical approach</a>
+          <a href="#contact">For hospitals</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="btn btn--primary btn--sm" href="#contact">Book a demo</a>
+          <button
+            class="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="mobile-menu"
+            aria-label="Open menu"
+            data-menu-button
+          >
+            <span class="menu-toggle__box" aria-hidden="true"><span></span><span></span><span></span></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobile-menu" hidden data-menu>
+        <nav aria-label="Mobile">
+          <a href="#how-it-works">How it works</a>
+          <a href="#clinical">Clinical approach</a>
+          <a href="#contact">For hospitals</a>
+        </nav>
+        <a class="btn btn--primary" href="#contact">Book a clinical demonstration</a>
+        <p class="mobile-menu__meta">
+          Clinical partnerships: <a href="mailto:hello@skitii.com">hello@skitii.com</a>
+        </p>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- ================================================================
+           Hero
+           ================================================================ -->
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero__bg" aria-hidden="true"></div>
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow"><span class="pulse-dot"></span> Investigational medical device · Oncology care</p>
+            <h1 id="hero-title">Music that <em>listens</em> to the body.</h1>
+            <p class="hero__lead">
+              Skitii reads heart-rate variability and adapts instrumental music in real time — designed to
+              support anxiety management during cancer treatment.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="#contact">
+                Book a clinical demonstration
+                <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+              <a class="btn btn--ghost-light" href="#how-it-works">See how it works</a>
+            </div>
+            <p class="hero__audience">For hospitals, oncology centres and clinical research partners.</p>
+            <ul class="trust-row" aria-label="Regulatory and quality status">
+              <li>ISO 13485:2016 quality management</li>
+              <li>CDSCO Class B in progress</li>
+              <li>Clinical evaluation ongoing</li>
+            </ul>
+          </div>
+
+          <div class="hero__visual">
+            <div class="console" data-console data-step="sense" aria-hidden="true">
+              <div class="console__top">
+                <span class="console__status"><span class="live-dot"></span> Skitii session</span>
+                <span class="console__timer">12:48</span>
+              </div>
+
+              <div class="console__metric">
+                <div>
+                  <p class="console__label">RMSSD</p>
+                  <p class="console__value"><span data-rmssd>38</span><span class="console__unit">ms</span></p>
+                </div>
+                <span class="chip chip--teal">▲ 4 ms</span>
+              </div>
+              <p class="console__caption">Parasympathetic activity · live estimate</p>
+
+              <div class="console__chart">
+                <svg viewBox="0 0 480 150" preserveAspectRatio="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="hrvFill" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0" stop-color="#2FC0B6" stop-opacity="0.32" />
+                      <stop offset="1" stop-color="#2FC0B6" stop-opacity="0" />
+                    </linearGradient>
+                  </defs>
+                  <g class="chart-grid">
+                    <line x1="0" y1="30" x2="480" y2="30" />
+                    <line x1="0" y1="60" x2="480" y2="60" />
+                    <line x1="0" y1="90" x2="480" y2="90" />
+                    <line x1="0" y1="120" x2="480" y2="120" />
+                  </g>
+                  <g class="console__state" data-state="sense">
+                    <path class="chart-area" />
+                    <path class="chart-line" />
+                  </g>
+                  <g class="console__state" data-state="adapt">
+                    <path class="chart-area" />
+                    <path class="chart-line" />
+                  </g>
+                  <g class="console__state" data-state="record">
+                    <path class="chart-area" />
+                    <path class="chart-line" />
+                  </g>
+                </svg>
+                <span class="console__axis console__axis--y">RMSSD</span>
+                <span class="console__axis console__axis--x">Session · 12:48</span>
+              </div>
+
+              <div class="console__music">
+                <div class="console__music-head">
+                  <span class="console__label">Adaptive score</span>
+                  <span class="console__bpm"><span data-bpm>60</span> BPM</span>
+                </div>
+                <div class="eq" aria-hidden="true">
+                  <span style="--h: 28%; --d: 0s"></span><span style="--h: 46%; --d: 0.1s"></span><span style="--h: 62%; --d: 0.2s"></span><span style="--h: 36%; --d: 0.3s"></span><span style="--h: 54%; --d: 0.4s"></span><span style="--h: 72%; --d: 0.5s"></span><span style="--h: 44%; --d: 0.6s"></span><span style="--h: 66%; --d: 0.7s"></span><span style="--h: 38%; --d: 0.8s"></span><span style="--h: 58%; --d: 0.9s"></span><span style="--h: 80%; --d: 1s"></span><span style="--h: 50%; --d: 1.1s"></span><span style="--h: 68%; --d: 0.15s"></span><span style="--h: 42%; --d: 0.25s"></span><span style="--h: 60%; --d: 0.35s"></span><span style="--h: 76%; --d: 0.45s"></span><span style="--h: 34%; --d: 0.55s"></span><span style="--h: 52%; --d: 0.65s"></span><span style="--h: 70%; --d: 0.75s"></span><span style="--h: 46%; --d: 0.85s"></span><span style="--h: 64%; --d: 0.95s"></span><span style="--h: 40%; --d: 1.05s"></span><span style="--h: 56%; --d: 0.5s"></span><span style="--h: 48%; --d: 0.7s"></span>
+                </div>
+                <p class="console__caption">Generated instrumental · tempo and texture follow the HRV trend</p>
+              </div>
+
+              <div class="console__steps">
+                <span class="mini-step is-active" data-mini="sense"><b>01</b> Sense</span>
+                <span class="mini-step" data-mini="adapt"><b>02</b> Adapt</span>
+                <span class="mini-step" data-mini="record"><b>03</b> Record</span>
+              </div>
+            </div>
+            <p class="console-note">Illustrative interface · Not clinical data</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           How Skitii works
+           ================================================================ -->
+      <section class="section how" id="how-it-works" aria-labelledby="how-title">
+        <div class="container">
+          <header class="section-head reveal">
+            <p class="eyebrow eyebrow--dark">The Skitii loop</p>
+            <h2 id="how-title">Sense. Adapt. Record.</h2>
+            <p class="section-lead">
+              A closed loop, not a playlist. Skitii measures the body's signal, adapts the music, and keeps a
+              record for the care team.
+            </p>
+          </header>
+
+          <div class="how__tabs" role="tablist" aria-label="How Skitii works" data-tabs>
+            <button
+              class="how__tab"
+              type="button"
+              role="tab"
+              id="tab-sense"
+              aria-controls="panel-sense"
+              aria-selected="true"
+              tabindex="0"
+              data-tab="sense"
+            >
+              <span class="how__tab-num">01</span>
+              <span class="how__tab-label">Sense</span>
+              <span class="how__tab-desc">Read the signal</span>
+            </button>
+            <button
+              class="how__tab"
+              type="button"
+              role="tab"
+              id="tab-adapt"
+              aria-controls="panel-adapt"
+              aria-selected="false"
+              tabindex="-1"
+              data-tab="adapt"
+            >
+              <span class="how__tab-num">02</span>
+              <span class="how__tab-label">Adapt</span>
+              <span class="how__tab-desc">Shape the music</span>
+            </button>
+            <button
+              class="how__tab"
+              type="button"
+              role="tab"
+              id="tab-record"
+              aria-controls="panel-record"
+              aria-selected="false"
+              tabindex="-1"
+              data-tab="record"
+            >
+              <span class="how__tab-num">03</span>
+              <span class="how__tab-label">Record</span>
+              <span class="how__tab-desc">Keep the session</span>
+            </button>
+            <span class="how__tab-indicator" aria-hidden="true" data-tab-indicator></span>
+          </div>
+
+          <div class="how__panels">
+            <article
+              class="how__panel"
+              role="tabpanel"
+              id="panel-sense"
+              aria-labelledby="tab-sense"
+              tabindex="0"
+              data-panel="sense"
+            >
+              <div class="how__copy">
+                <p class="step-kicker">01 · Sense</p>
+                <h3>Start with the body, not a guess.</h3>
+                <p>
+                  A wearable sensor captures beat-to-beat heart intervals throughout the session. Skitii
+                  derives heart-rate variability (HRV) and RMSSD from that signal, continuously.
+                </p>
+                <ul class="check-list">
+                  <li><svg aria-hidden="true"><use href="#i-check" /></svg> Beat-to-beat input from a chest-strap sensor</li>
+                  <li><svg aria-hidden="true"><use href="#i-check" /></svg> HRV and RMSSD computed in real time</li>
+                  <li><svg aria-hidden="true"><use href="#i-check" /></svg> No manual input during a session</li>
+                </ul>
+                <aside class="clinical-note">
+                  <strong>Clinical note</strong>
+                  HRV is a physiological signal. It is not a diagnosis of emotion.
+                </aside>
+              </div>
+              <div class="how__visual">
+                <div class="viz">
+                  <div class="viz__head">
+                    <span class="viz__title">Signal input</span>
+                    <span class="chip chip--light">Live</span>
+                  </div>
+                  <div class="viz__sensor">
+                    <span class="sensor-ring"><svg aria-hidden="true"><use href="#i-heart" /></svg></span>
+                    <div><strong>Beat-to-beat intervals</strong><span>Chest-strap wearable</span></div>
+                  </div>
+                  <div class="viz__trace">
+                    <div class="viz__trace-label"><span>HRV trace</span><span>Illustrative</span></div>
+                    <svg viewBox="0 0 420 90" aria-hidden="true">
+                      <path d="M0 52 L14 44 L24 60 L38 38 L50 56 L64 46 L78 62 L92 40 L106 54 L120 44 L134 58 L148 36 L162 52 L176 46 L190 60 L204 42 L218 54 L232 48 L246 58 L260 40 L274 50 L288 44 L302 56 L316 42 L330 52 L344 46 L358 54 L372 44 L386 50 L400 46 L420 48" fill="none" stroke="#17A9A0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <div class="viz__stats">
+                    <div><span>HRV</span><strong>Tracked</strong></div>
+                    <div><span>RMSSD</span><strong>Continuous</strong></div>
+                    <div><span>Sampling</span><strong>Every second</strong></div>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="how__panel"
+              role="tabpanel"
+              id="panel-adapt"
+              aria-labelledby="tab-adapt"
+              tabindex="0"
+              data-panel="adapt"
+              hidden
+            >
+              <div class="how__copy">
+                <p class="step-kicker">02 · Adapt</p>
+                <h3>The music responds, in the moment.</h3>
+                <p>
+                  Skitii generates instrumental music rather than playing a fixed playlist. Tempo, texture and
+                  dynamics shift with the HRV trend, aiming to meet the patient's state as it changes.
+                </p>
+                <ul class="check-list">
+                  <li><svg aria-hidden="true"><use href="#i-check" /></svg> AI-generated instrumental score</li>
+                  <li><svg aria-hidden="true"><use href="#i-check" /></svg> Adjustments guided by the HRV trend</li>
+                  <li><svg aria-hidden="true"><use href="#i-check" /></svg> Designed to be gentle, never jarring</li>
+                </ul>
+                <aside class="clinical-note">
+                  <strong>Design intent</strong>
+                  The goal is comfort, not stimulation. Adaptation is intended to be subtle.
+                </aside>
+              </div>
+              <div class="how__visual">
+                <div class="viz">
+                  <div class="viz__head">
+                    <span class="viz__title">Adaptive score</span>
+                    <span class="chip chip--light">Responding</span>
+                  </div>
+                  <div class="eq eq--light" aria-hidden="true">
+                    <span style="--h: 34%; --d: 0s"></span><span style="--h: 58%; --d: 0.1s"></span><span style="--h: 76%; --d: 0.2s"></span><span style="--h: 44%; --d: 0.3s"></span><span style="--h: 66%; --d: 0.4s"></span><span style="--h: 86%; --d: 0.5s"></span><span style="--h: 52%; --d: 0.6s"></span><span style="--h: 72%; --d: 0.7s"></span><span style="--h: 40%; --d: 0.8s"></span><span style="--h: 62%; --d: 0.9s"></span><span style="--h: 80%; --d: 1s"></span><span style="--h: 48%; --d: 1.1s"></span><span style="--h: 68%; --d: 0.15s"></span><span style="--h: 38%; --d: 0.25s"></span><span style="--h: 56%; --d: 0.35s"></span><span style="--h: 74%; --d: 0.45s"></span><span style="--h: 42%; --d: 0.55s"></span><span style="--h: 60%; --d: 0.65s"></span><span style="--h: 78%; --d: 0.75s"></span><span style="--h: 46%; --d: 0.85s"></span><span style="--h: 64%; --d: 0.95s"></span><span style="--h: 36%; --d: 1.05s"></span><span style="--h: 54%; --d: 0.5s"></span><span style="--h: 70%; --d: 0.7s"></span>
+                  </div>
+                  <dl class="param-list">
+                    <div><dt>Tempo</dt><dd>58 BPM <span class="trend">↓</span></dd></div>
+                    <div><dt>Texture</dt><dd>Warm tone</dd></div>
+                    <div><dt>Dynamics</dt><dd>Softening</dd></div>
+                  </dl>
+                  <p class="viz__caption">Illustrative parameters. Adjustments follow the HRV trend, not a fixed playlist.</p>
+                </div>
+              </div>
+            </article>
+
+            <article
+              class="how__panel"
+              role="tabpanel"
+              id="panel-record"
+              aria-labelledby="tab-record"
+              tabindex="0"
+              data-panel="record"
+              hidden
+            >
+              <div class="how__copy">
+                <p class="step-kicker">03 · Record</p>
+                <h3>Leave a record the care team can use.</h3>
+                <p>
+                  Each session produces a log of the signal, the adaptations and the overall trajectory.
+                  Clinicians can review what happened after the session instead of relying on memory.
+                </p>
+                <ul class="check-list">
+                  <li><svg aria-hidden="true"><use href="#i-check" /></svg> Session timeline with adaptation events</li>
+                  <li><svg aria-hidden="true"><use href="#i-check" /></svg> Summary metrics for review</li>
+                  <li><svg aria-hidden="true"><use href="#i-check" /></svg> A shared record for the care team</li>
+                </ul>
+                <aside class="clinical-note">
+                  <strong>Scope</strong>
+                  Skitii supports anxiety management. It does not treat cancer or diagnose any condition.
+                </aside>
+              </div>
+              <div class="how__visual">
+                <div class="viz">
+                  <div class="viz__head">
+                    <span class="viz__title">Session record</span>
+                    <span class="chip chip--light">Saved</span>
+                  </div>
+                  <div class="viz__summary">
+                    <div><span>Duration</span><strong>24:10</strong></div>
+                    <div><span>Adaptations</span><strong>148</strong></div>
+                    <div><span>Avg. RMSSD</span><strong>39 ms</strong></div>
+                  </div>
+                  <div class="viz__spark">
+                    <svg viewBox="0 0 360 80" aria-hidden="true">
+                      <path d="M0 62 L24 58 L48 60 L72 52 L96 56 L120 48 L144 50 L168 42 L192 46 L216 38 L240 40 L264 34 L288 36 L312 30 L336 32 L360 28 L360 80 L0 80 Z" fill="rgba(23,169,160,.12)" />
+                      <path d="M0 62 L24 58 L48 60 L72 52 L96 56 L120 48 L144 50 L168 42 L192 46 L216 38 L240 40 L264 34 L288 36 L312 30 L336 32 L360 28" fill="none" stroke="#17A9A0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </div>
+                  <div class="viz__row"><svg aria-hidden="true"><use href="#i-check" /></svg> Ready for clinician review</div>
+                  <p class="viz__caption">Illustrative session summary. No patient data is shown.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="how__footnote reveal">
+            <svg aria-hidden="true"><use href="#i-info" /></svg>
+            <p>
+              Interface figures are illustrative. Skitii is an investigational device intended to support
+              anxiety management in oncology care; it is not intended to diagnose, cure or prevent any
+              disease. Regulatory licensing is in progress.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           Clinical approach
+           ================================================================ -->
+      <section class="section clinical" id="clinical" aria-labelledby="clinical-title">
+        <div class="container clinical__grid">
+          <div class="reveal">
+            <p class="eyebrow eyebrow--dark">Clinical approach</p>
+            <h2 id="clinical-title">Built for the treatment chair.</h2>
+            <p class="clinical__intro">
+              Skitii is designed around the realities of oncology care: short attention, physical discomfort,
+              and a need for calm technology that stays out of the way.
+            </p>
+          </div>
+          <div class="principles reveal">
+            <article class="principle">
+              <span class="principle__num">01</span>
+              <h3>Signal, not diagnosis</h3>
+              <p>HRV guides adaptation. It does not label how a patient feels.</p>
+            </article>
+            <article class="principle">
+              <span class="principle__num">02</span>
+              <h3>Comfort first</h3>
+              <p>Non-pharmacological support designed to sit alongside oncology care, not replace it.</p>
+            </article>
+            <article class="principle">
+              <span class="principle__num">03</span>
+              <h3>Data for the care team</h3>
+              <p>Every session is recorded so clinicians can review the trajectory, not just the moment.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           Contact
+           ================================================================ -->
+      <section class="section cta-band" id="contact" aria-labelledby="contact-title">
+        <div class="container cta-band__grid">
+          <div>
+            <p class="eyebrow">For hospitals &amp; clinical collaborators</p>
+            <h2 id="contact-title">Bring Skitii into your oncology service.</h2>
+            <p class="cta-band__lead">
+              Request a clinical demonstration, trial data, or a conversation with our team. We work with
+              oncology centres, hospital administrators and research partners.
+            </p>
+            <div class="cta-band__meta">
+              <span>Email <a href="mailto:hello@skitii.com">hello@skitii.com</a></span>
+              <span>Mindful Gurukul Private Limited · Mumbai, India</span>
+            </div>
+          </div>
+
+          <div>
+            <form class="contact-form" id="demo-form" novalidate>
+              <div class="form-row">
+                <div class="field" data-field="name">
+                  <label for="name">Full name</label>
+                  <input id="name" name="name" type="text" autocomplete="name" placeholder="Dr. A. Sharma" required aria-describedby="name-error" />
+                  <p class="field-error" id="name-error">Please enter your name.</p>
+                </div>
+                <div class="field" data-field="email">
+                  <label for="email">Work email</label>
+                  <input id="email" name="email" type="email" autocomplete="email" placeholder="name@hospital.org" required aria-describedby="email-error" />
+                  <p class="field-error" id="email-error">Please enter a valid email address.</p>
+                </div>
+              </div>
+
+              <div class="form-row">
+                <div class="field" data-field="org">
+                  <label for="org">Organisation</label>
+                  <input id="org" name="org" type="text" autocomplete="organization" placeholder="Hospital or research centre" required aria-describedby="org-error" />
+                  <p class="field-error" id="org-error">Please enter your organisation.</p>
+                </div>
+                <div class="field" data-field="role">
+                  <label for="role">Role</label>
+                  <select id="role" name="role" required aria-describedby="role-error">
+                    <option value="">Select a role</option>
+                    <option>Oncologist</option>
+                    <option>Oncology nurse</option>
+                    <option>Hospital administrator</option>
+                    <option>Researcher</option>
+                    <option>Investor</option>
+                    <option>Other</option>
+                  </select>
+                  <p class="field-error" id="role-error">Please select your role.</p>
+                </div>
+              </div>
+
+              <div class="field" data-field="message">
+                <label for="message">Message <span class="optional">(optional)</span></label>
+                <textarea id="message" name="message" rows="3" placeholder="What would you like to discuss?"></textarea>
+              </div>
+
+              <div class="field field--check" data-field="consent">
+                <label class="checkbox">
+                  <input id="consent" name="consent" type="checkbox" required aria-describedby="consent-error" />
+                  <span>I agree to be contacted about this request.</span>
+                </label>
+                <p class="field-error" id="consent-error">Please confirm we may contact you.</p>
+              </div>
+
+              <p class="form-note">Please do not include patient information in this form.</p>
+              <button class="btn btn--primary" type="submit">
+                Request a demonstration
+                <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+              </button>
+            </form>
+
+            <div class="form-success" id="form-success" role="status" tabindex="-1" hidden>
+              <span class="form-success__icon"><svg width="20" height="20" aria-hidden="true"><use href="#i-check" /></svg></span>
+              <h3>Your request is ready to send</h3>
+              <p>
+                Thank you, <strong data-success-name>there</strong>. This assessment build does not submit data
+                to a server. Send the prepared request by email, or write to us directly.
+              </p>
+              <div class="form-success__actions">
+                <a class="btn btn--primary btn--sm" data-mailto href="mailto:hello@skitii.com">
+                  Send by email
+                  <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+                </a>
+                <button class="btn btn--ghost-light btn--sm" type="button" data-reset-form>Start over</button>
+              </div>
+              <p>Or email <a class="form-success__link" href="mailto:hello@skitii.com">hello@skitii.com</a>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img class="footer-brand__logo" src="assets/img/skitii-logo-white.svg" alt="Skitii" width="48" height="46" />
+            <p>
+              Investigational HRV-adaptive music therapy designed to support anxiety management in oncology
+              care.
+            </p>
+            <span class="footer-tag"><span class="pulse-dot" aria-hidden="true"></span> Mindful Gurukul Private Limited</span>
+          </div>
+
+          <div class="footer-col">
+            <h3>Explore</h3>
+            <ul class="footer-links">
+              <li><a href="#how-it-works">How it works</a></li>
+              <li><a href="#clinical">Clinical approach</a></li>
+              <li><a href="#contact">For hospitals</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Assessment</h3>
+            <ul class="footer-links">
+              <li><a href="audit.html">Website audit</a></li>
+              <li><a href="styleguide.html">Style guide</a></li>
+              <li><a href="concept-b.html">Alternate hero</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Contact</h3>
+            <ul class="footer-links">
+              <li><a href="mailto:hello@skitii.com">hello@skitii.com</a></li>
+              <li><a href="https://skitii.com/privacy-policy/" rel="noopener">Privacy policy</a></li>
+              <li><span>Mumbai, India</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© 2026 Mindful Gurukul Private Limited. All rights reserved.</span>
+          <span class="footer-legal">
+            <span>Skitii® is a registered trademark.</span>
+            <span>Assessment concept · Not the live site.</span>
+          </span>
+        </div>
+
+        <p class="footer-disclaimer">
+          Skitii is an investigational, non-pharmacological device intended to support anxiety management in
+          patients undergoing cancer treatment. It is not a treatment for cancer and is not intended to
+          diagnose, cure or prevent any disease. Regulatory licensing is in progress. Interface content on
+          this page is illustrative and does not represent clinical data. This website is a design and
+          development concept prepared for assessment purposes; it is not the live Skitii website.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="assets/js/main.js"></script>
+  </body>
+</html>

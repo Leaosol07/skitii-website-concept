@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skitii® website audit & recommendations</title>
+    <meta name="description" content="A UI/UX, frontend and handover audit of the public Skitii website, with prioritised recommendations." />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#142C46" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24">
+        <path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+    </svg>
+
+    <header class="site-header" data-header>
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="Skitii home">
+          <img class="brand__logo brand__logo--light" src="assets/img/skitii-logo-white.svg" alt="" width="44" height="42" />
+          <img class="brand__logo brand__logo--dark" src="assets/img/skitii-logo-color.png" alt="" width="44" height="42" />
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="index.html#how-it-works">How it works</a>
+          <a href="index.html#clinical">Clinical approach</a>
+          <a href="index.html#contact">For hospitals</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn--primary btn--sm" href="index.html#contact">Book a demo</a>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-button>
+            <span class="menu-toggle__box" aria-hidden="true"><span></span><span></span><span></span></span>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-menu" id="mobile-menu" hidden data-menu>
+        <nav aria-label="Mobile">
+          <a href="index.html#how-it-works">How it works</a>
+          <a href="index.html#clinical">Clinical approach</a>
+          <a href="index.html#contact">For hospitals</a>
+        </nav>
+        <a class="btn btn--primary" href="index.html#contact">Book a clinical demonstration</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="doc-hero">
+        <div class="container">
+          <p class="eyebrow"><span class="pulse-dot"></span> Website audit · Public site review</p>
+          <h1>Clear story, heavy delivery.</h1>
+          <p>
+            A UI/UX, frontend and handover review of skitii.com, with the changes that would have the greatest
+            effect on clarity, speed and long-term maintainability.
+          </p>
+          <div class="doc-meta">
+            <span>Prepared for Mindful Gurukul Private Limited</span>
+            <span>December 2026</span>
+            <span>Scope: public website only</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="container">
+        <article class="doc">
+          <h2>Executive summary</h2>
+          <p>
+            The current site communicates a powerful mission and has real assets: product photography, an ISO
+            certificate, a clear long-form voice and a working responsive effort. The main weakness is not the
+            story; it is the structure and the delivery. All routes render essentially the same long page, the
+            hero is pinned to a 1440px canvas with duplicated mobile and desktop markup, and two autoplaying hero
+            videos dominate the first load. For a medical-technology audience, the site also mixes strong
+            marketing claims with regulatory language that needs to be more precise.
+          </p>
+          <p>
+            My recommendation is a two-week stabilisation, followed by a focused homepage and "How it works"
+            redesign. Fix the delivery first, then the narrative, then the design system.
+          </p>
+
+          <blockquote>
+            What is already working: a distinctive teal/navy identity, the official logo and product imagery,
+            visible ISO 13485 certificate, a skip link, structured data, and a genuinely human explanation of
+            why the product exists.
+          </blockquote>
+
+          <h2>1 · Five UI/UX improvements</h2>
+
+          <h3>1. Give the site a real information architecture</h3>
+          <p>
+            <strong>Observed:</strong> the primary navigation has five links plus no contact action, and every
+            route returns the same hero, "What we do", "Why we do it", "How it works", "Our story" and "Why trust
+            us" content. <strong>Recommend:</strong> define four or five real destinations (How it works,
+            Clinical evidence, For hospitals, About, Contact), write unique content for each, and keep a
+            persistent "Book a demonstration" action in the header and footer. A visitor should always know
+            where they are and what to do next.
+          </p>
+
+          <h3>2. Rebuild the hero hierarchy around one message and one action</h3>
+          <p>
+            <strong>Observed:</strong> the visible headline is an <code>h2</code> while the <code>h1</code> is
+            visually hidden; the tagline appears twice; the CTA says "Know More" and sits 86px below the
+            headline; "ISO 13485:2016 CERTIFIED" is a <code>button</code> with no action; the display face is
+            Times New Roman while the rest is Inter. White text also sits directly on a photograph.
+            <strong>Recommend:</strong> one <code>h1</code> that says what Skitii is, one primary CTA ("Book a
+            clinical demonstration") and one secondary ("See how it works"), a single product visual, and a
+            solid or scrim-backed text area that guarantees contrast. Remove or link every dead control.
+          </p>
+
+          <h3>3. Make "How it works" clinician-first</h3>
+          <p>
+            <strong>Observed:</strong> the explanation is long-form and text-heavy, and repeats on every page.
+            <strong>Recommend:</strong> a three-step model that a clinician can absorb in ten seconds. I used
+            <strong>Sense → Adapt → Record</strong>: read the HRV signal, shape the music, keep a record. Each
+            step should answer three questions: what does it measure, what changes, and what does the care team
+            get? Pair each with a small, labelled interface illustration and a one-line clinical note. Keep the
+            investigational disclaimer adjacent to the claims, not only in the footer.
+          </p>
+
+          <h3>4. Separate evidence from claims</h3>
+          <p>
+            <strong>Observed:</strong> statistics such as "200+ years of proven HRV science", "150+ countries
+            PCT patents filed" and "0 side effects" sit beside an ISO certificate and a "CDSCO Class B" note,
+            without sources next to each claim. "0 side effects" and "reduces treatment-related anxiety" are
+            risky for an investigational device. <strong>Recommend:</strong> show established science and
+            company-specific evidence in separate blocks, cite each source inline, state regulatory status
+            precisely ("CDSCO Class B licensing in progress"), and replace absolute claims with what has
+            actually been evaluated. Add a clinical-resources area for trial data requests and demonstrations.
+          </p>
+
+          <h3>5. Reduce friction in the mobile and contact experience</h3>
+          <p>
+            <strong>Observed:</strong> the contact form renders every country in the DOM, has no inline
+            validation or consent microcopy, and the mobile header hides the primary CTA. <strong>Recommend:</strong>
+            a short form (name, work email, organisation, role, message), inline validation, a clear consent
+            line and a privacy note; a smart country selector; and a visible CTA on mobile. Ensure 16px minimum
+            body text, 44px targets, visible focus states and AA contrast throughout.
+          </p>
+
+          <table>
+            <thead>
+              <tr><th>Priority</th><th>Change</th><th>Impact</th><th>Effort</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>P0</td><td>Hero hierarchy, CTA and dead controls</td><td>High</td><td>Low</td></tr>
+              <tr><td>P0</td><td>Media weight and one responsive DOM</td><td>High</td><td>Medium</td></tr>
+              <tr><td>P1</td><td>Information architecture and unique page content</td><td>High</td><td>High</td></tr>
+              <tr><td>P1</td><td>Evidence and regulatory language</td><td>High</td><td>Medium</td></tr>
+              <tr><td>P2</td><td>Contact and mobile form experience</td><td>Medium</td><td>Low</td></tr>
+            </tbody>
+          </table>
+
+          <h2>2 · Three technical / performance improvements</h2>
+
+          <h3>1. Ship one responsive DOM instead of two fixed layouts</h3>
+          <p>
+            The homepage renders separate mobile and desktop trees, with a desktop wrapper of
+            <code>min-width: 1440px</code> and <code>min-height: 6425px</code>, absolutely positioned content,
+            and empty spacer elements (<code>min-height: 120vh</code> and repeated one-pixel divs). This is hard
+            to maintain and easy to break at intermediate widths. Replace it with one fluid, content-driven
+            grid using <code>clamp()</code>, and delete the spacers.
+          </p>
+
+          <h3>2. Cut the first-load media budget</h3>
+          <p>
+            The two hero videos are ~907KB (desktop) and ~607KB (mobile), both marked <code>preload="auto"</code>
+            in duplicated layouts, and both hero posters plus a logo from a third-party CDN are preloaded with
+            high priority. <strong>Recommend:</strong> keep a fast poster image as the LCP element, lazy-load any
+            video loop or make it click-to-play (and pause it for reduced motion or save-data), serve AVIF/WebP
+            with <code>srcset</code>, self-host subset fonts, and preload only what the first viewport needs.
+            Target LCP under 2.5s on a mid-range mobile connection.
+          </p>
+
+          <h3>3. Correct the SEO and document semantics</h3>
+          <p>
+            The Open Graph image is the favicon SVG, the Twitter card is <code>summary</code>, the visible
+            headline is an <code>h2</code>, and titles/descriptions are shared across routes. The CSS bundle is
+            ~67KB and the page loads more than a dozen JS chunks. <strong>Recommend:</strong> unique titles and
+            descriptions per page, a real 1200×630 social card, a correct heading outline, canonical URLs,
+            <code>sitemap.xml</code>, and structured data that matches the actual regulatory status. Add
+            Lighthouse CI, axe and a link checker to the pipeline so regressions are caught automatically.
+          </p>
+
+          <h2>3 · Taking over a website from another developer</h2>
+          <p>I would treat the first two weeks as a controlled handover, not a redesign.</p>
+          <ol>
+            <li><strong>Access and inventory (day 1–2):</strong> domain registrar and DNS, hosting, repository, CMS, analytics, form/email endpoints, SSL, third-party services and all credentials. Store them in a shared password manager, with 2FA and least-privilege access. Ask for a short written handover of what the previous developer knows.</li>
+            <li><strong>Baseline (day 3–5):</strong> clone and build locally, deploy to a staging environment, run Lighthouse/axe, test every page and form, check redirects and broken links, and take a full backup of code, content, assets and DNS records.</li>
+            <li><strong>Stabilise before changing (week 1):</strong> apply security updates, set up uptime and error monitoring, confirm backups and restore, and fix only critical issues. No visual changes during this window.</li>
+            <li><strong>Document and prioritise (week 2):</strong> produce an architecture map, a risk register and a prioritised backlog. Agree with the owner what "good" means and who approves clinical claims.</li>
+            <li><strong>Then iterate:</strong> short releases from a protected main branch, a preview URL per change, a changelog, and a weekly review. Keep the old site restorable until the new one has been stable for a month.</li>
+          </ol>
+
+          <h2>4 · Managing updates, backups, security and deployment</h2>
+          <ul>
+            <li><strong>Source control:</strong> GitHub with a protected main branch, pull requests, previews and tagged releases. Every change is reversible.</li>
+            <li><strong>Environments:</strong> local → per-PR preview → staging → production. Use atomic deploys with instant rollback (Vercel, Netlify, Cloudflare Pages or equivalent).</li>
+            <li><strong>Backups:</strong> daily automated backups of code, CMS/database and uploaded assets; 30–90 day retention; a restore test every quarter. Export content before any large edit.</li>
+            <li><strong>Security:</strong> HTTPS with HSTS, 2FA everywhere, least privilege, dependency updates, a content security policy, WAF/rate limiting, spam protection on forms, no patient information in forms or analytics, cookie consent where required, uptime and error monitoring, and a quarterly access review.</li>
+            <li><strong>Content workflow:</strong> editor draft → clinical/regulatory review for any claim → publish → changelog. Keep an approvals record for regulated statements.</li>
+            <li><strong>Quality gates:</strong> Lighthouse budgets, axe accessibility checks, HTML validation, broken-link checks and image compression in CI. A monthly one-page report covers uptime, speed, security and content changes.</li>
+          </ul>
+
+          <h2>5 · Maintaining consistency across future pages and digital assets</h2>
+          <ul>
+            <li><strong>One token source:</strong> colour, type, spacing, radius, shadow and motion values live in a single <code>tokens.css</code> (mirrored as Figma variables). No page-level hex codes.</li>
+            <li><strong>A living component library:</strong> documented components with states, usage notes and do/don't examples, kept in this repository's <a class="text-link" href="styleguide.html">style guide</a> and mirrored in a Figma library.</li>
+            <li><strong>Page templates:</strong> hero, section header, card, metric, form and footer patterns so new pages start from a known structure rather than a blank canvas.</li>
+            <li><strong>Asset conventions:</strong> approved logo variants, a naming scheme (<code>skitii-hero-1440.avif</code>), optimised SVGs, alt-text rules and a central asset folder.</li>
+            <li><strong>Governance:</strong> one design owner, one content owner and a medical reviewer; every release checks accessibility, clinical language and brand consistency. Review the system quarterly.</li>
+          </ul>
+
+          <h2>What I would do first</h2>
+          <ol>
+            <li>Secure access, back up, and put the current site on monitoring.</li>
+            <li>Replace the two hero videos with a fast poster and one responsive hero; remove the duplicated DOM.</li>
+            <li>Fix the hero hierarchy, CTA and dead controls.</li>
+            <li>Correct metadata, social card and heading structure.</li>
+            <li>Then redesign the homepage and "How it works" properly, with clinical review.</li>
+          </ol>
+
+          <div class="doc-back">
+            <a class="btn btn--primary" href="index.html">
+              View the redesigned concept
+              <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+            <button class="btn btn--ghost" type="button" data-print style="margin-left: 8px">Print / save as PDF</button>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img class="footer-brand__logo" src="assets/img/skitii-logo-white.svg" alt="Skitii" width="48" height="46" />
+            <p>Investigational HRV-adaptive music therapy designed to support anxiety management in oncology care.</p>
+            <span class="footer-tag"><span class="pulse-dot" aria-hidden="true"></span> Mindful Gurukul Private Limited</span>
+          </div>
+          <div class="footer-col">
+            <h3>Explore</h3>
+            <ul class="footer-links">
+              <li><a href="index.html#how-it-works">How it works</a></li>
+              <li><a href="index.html#clinical">Clinical approach</a></li>
+              <li><a href="index.html#contact">For hospitals</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Assessment</h3>
+            <ul class="footer-links">
+              <li><a href="styleguide.html">Style guide</a></li>
+              <li><a href="concept-b.html">Alternate hero</a></li>
+              <li><a href="index.html">Primary hero</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Contact</h3>
+            <ul class="footer-links">
+              <li><a href="mailto:hello@skitii.com">hello@skitii.com</a></li>
+              <li><a href="https://skitii.com/privacy-policy/" rel="noopener">Privacy policy</a></li>
+              <li><span>Mumbai, India</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Mindful Gurukul Private Limited. All rights reserved.</span>
+          <span class="footer-legal"><span>Skitii® is a registered trademark.</span><span>Assessment concept · Not the live site.</span></span>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="assets/js/main.js"></script>
+  </body>
+</html>

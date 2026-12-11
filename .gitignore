@@ -1,0 +1,16 @@
+# Dependencies (none currently, kept for future tooling)
+node_modules/
+
+# Build output
+dist/
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Local environment
+.env
+.env.*
+
+# Logs
+*.log

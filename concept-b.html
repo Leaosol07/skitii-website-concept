@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Skitii® — Alternate hero concept</title>
+    <meta
+      name="description"
+      content="An alternate hero composition for the Skitii website concept, using the same brand identity, palette and design system."
+    />
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#142C46" />
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="assets/fonts/manrope-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24">
+        <path d="M12 4v15M6 13l6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24">
+        <path d="M3 12h4l2-5 3.5 10 2.5-7 1.5 2H21" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-music" viewBox="0 0 24 24">
+        <path d="M9 18V6l10-2v12M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3Zm10-2a3 3 0 1 1-3-3 3 3 0 0 1 3 3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-record" viewBox="0 0 24 24">
+        <rect x="4" y="3.5" width="16" height="17" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.6" />
+        <path d="M8 8.5h8M8 12h8M8 15.5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12.5 4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7" />
+        <path d="M12 10.5V17M12 7.5v.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+      </symbol>
+    </svg>
+
+    <header class="site-header" data-header>
+      <div class="container header-inner">
+        <a class="brand" href="index.html" aria-label="Skitii home">
+          <img class="brand__logo brand__logo--light" src="assets/img/skitii-logo-white.svg" alt="" width="44" height="42" />
+          <img class="brand__logo brand__logo--dark" src="assets/img/skitii-logo-color.png" alt="" width="44" height="42" />
+        </a>
+        <nav class="nav" aria-label="Primary">
+          <a href="index.html#how-it-works">How it works</a>
+          <a href="index.html#clinical">Clinical approach</a>
+          <a href="index.html#contact">For hospitals</a>
+        </nav>
+        <div class="header-actions">
+          <a class="btn btn--primary btn--sm" href="index.html#contact">Book a demo</a>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu" data-menu-button>
+            <span class="menu-toggle__box" aria-hidden="true"><span></span><span></span><span></span></span>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-menu" id="mobile-menu" hidden data-menu>
+        <nav aria-label="Mobile">
+          <a href="index.html#how-it-works">How it works</a>
+          <a href="index.html#clinical">Clinical approach</a>
+          <a href="index.html#contact">For hospitals</a>
+        </nav>
+        <a class="btn btn--primary" href="index.html#contact">Book a clinical demonstration</a>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero hero--center" aria-labelledby="hero-title">
+        <div class="hero__bg" aria-hidden="true"></div>
+        <div class="container">
+          <div class="hero__copy">
+            <p class="eyebrow"><span class="pulse-dot"></span> Investigational medical device · Oncology care</p>
+            <h1 id="hero-title">The music changes. Because the patient does.</h1>
+            <p class="hero__lead">
+              Skitii reads heart-rate variability and adapts instrumental music in real time — designed to
+              support anxiety management during cancer treatment.
+            </p>
+            <div class="hero__actions">
+              <a class="btn btn--primary" href="index.html#contact">
+                Book a clinical demonstration
+                <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+              </a>
+              <a class="btn btn--ghost-light" href="index.html#how-it-works">See how it works</a>
+            </div>
+            <p class="hero__audience">For hospitals, oncology centres and clinical research partners.</p>
+            <ul class="trust-row" aria-label="Regulatory and quality status">
+              <li>ISO 13485:2016 quality management</li>
+              <li>CDSCO Class B in progress</li>
+              <li>Clinical evaluation ongoing</li>
+            </ul>
+          </div>
+
+          <div class="loop-strip" aria-label="The Skitii loop: sense, adapt, record">
+            <div class="loop-node">
+              <span class="loop-node__icon"><svg aria-hidden="true"><use href="#i-heart" /></svg></span>
+              <strong>Sense</strong>
+              <span>Read the HRV signal</span>
+            </div>
+            <div class="loop-node">
+              <span class="loop-node__icon"><svg aria-hidden="true"><use href="#i-music" /></svg></span>
+              <strong>Adapt</strong>
+              <span>Shape the music</span>
+            </div>
+            <div class="loop-node">
+              <span class="loop-node__icon"><svg aria-hidden="true"><use href="#i-record" /></svg></span>
+              <strong>Record</strong>
+              <span>Keep the session log</span>
+            </div>
+          </div>
+
+          <div class="wide-signal" aria-hidden="true">
+            <div class="wide-signal__top">
+              <span>HRV input · illustrative</span>
+              <span>Adaptive score · responding</span>
+            </div>
+            <svg viewBox="0 0 1000 130" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="wideFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2FC0B6" stop-opacity="0.28" />
+                  <stop offset="1" stop-color="#2FC0B6" stop-opacity="0" />
+                </linearGradient>
+              </defs>
+              <path
+                d="M0 92 L28 70 L44 104 L64 62 L82 96 L100 76 L120 108 L142 66 L160 88 L180 74 L198 100 L220 60 L240 86 L260 78 L280 102 L300 70 L320 90 L340 82 L360 98 L380 68 L400 86 L420 78 L440 94 L460 72 L480 86 L500 80 L520 92 L540 74 L560 86 L580 80 L600 90 L620 76 L640 86 L660 80 L680 88 L700 76 L720 84 L740 80 L760 86 L780 78 L800 84 L820 80 L840 84 L860 78 L880 82 L900 80 L920 82 L940 79 L960 81 L980 80 L1000 80 L1000 130 L0 130 Z"
+                fill="url(#wideFill)"
+              />
+              <path
+                d="M0 92 L28 70 L44 104 L64 62 L82 96 L100 76 L120 108 L142 66 L160 88 L180 74 L198 100 L220 60 L240 86 L260 78 L280 102 L300 70 L320 90 L340 82 L360 98 L380 68 L400 86 L420 78 L440 94 L460 72 L480 86 L500 80 L520 92 L540 74 L560 86 L580 80 L600 90 L620 76 L640 86 L660 80 L680 88 L700 76 L720 84 L740 80 L760 86 L780 78 L800 84 L820 80 L840 84 L860 78 L880 82 L900 80 L920 82 L940 79 L960 81 L980 80 L1000 80"
+                fill="none"
+                stroke="#2FC0B6"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                vector-effect="non-scaling-stroke"
+              />
+            </svg>
+          </div>
+
+          <p class="concept-note">
+            <svg width="14" height="14" aria-hidden="true"><use href="#i-info" /></svg>
+            Alternate hero concept · Same identity, palette and components.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="concept-title">
+        <div class="container">
+          <div class="section-head reveal">
+            <p class="eyebrow eyebrow--dark">Concept B</p>
+            <h2 id="concept-title">A quieter composition, for a more editorial moment.</h2>
+            <p class="section-lead">
+              This alternate hero keeps the same typography, colour system and components but centres the
+              message and lets the signal visualization run full width. It is intended for campaign pages or
+              investor-facing moments where the story leads and the product follows.
+            </p>
+          </div>
+          <div class="hero__actions" style="margin-top: 32px">
+            <a class="btn btn--primary" href="index.html">
+              View the primary concept
+              <svg aria-hidden="true"><use href="#i-arrow" /></svg>
+            </a>
+            <a class="btn btn--ghost" href="styleguide.html">Open the style guide</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img class="footer-brand__logo" src="assets/img/skitii-logo-white.svg" alt="Skitii" width="48" height="46" />
+            <p>Investigational HRV-adaptive music therapy designed to support anxiety management in oncology care.</p>
+            <span class="footer-tag"><span class="pulse-dot" aria-hidden="true"></span> Mindful Gurukul Private Limited</span>
+          </div>
+          <div class="footer-col">
+            <h3>Explore</h3>
+            <ul class="footer-links">
+              <li><a href="index.html#how-it-works">How it works</a></li>
+              <li><a href="index.html#clinical">Clinical approach</a></li>
+              <li><a href="index.html#contact">For hospitals</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Assessment</h3>
+            <ul class="footer-links">
+              <li><a href="audit.html">Website audit</a></li>
+              <li><a href="styleguide.html">Style guide</a></li>
+              <li><a href="index.html">Primary hero</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h3>Contact</h3>
+            <ul class="footer-links">
+              <li><a href="mailto:hello@skitii.com">hello@skitii.com</a></li>
+              <li><a href="https://skitii.com/privacy-policy/" rel="noopener">Privacy policy</a></li>
+              <li><span>Mumbai, India</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Mindful Gurukul Private Limited. All rights reserved.</span>
+          <span class="footer-legal">
+            <span>Skitii® is a registered trademark.</span>
+            <span>Assessment concept · Not the live site.</span>
+          </span>
+        </div>
+        <p class="footer-disclaimer">
+          Skitii is an investigational, non-pharmacological device intended to support anxiety management in patients undergoing cancer treatment. It is not a treatment for cancer and is not intended to diagnose, cure or prevent any disease. Regulatory licensing is in progress. This website is a design and development concept prepared for assessment purposes; it is not the live Skitii website.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="assets/js/main.js"></script>
+  </body>
+</html>
