@@ -5,7 +5,9 @@ A responsive redesign of the Skitii homepage hero and **How Skitii works** secti
 **Preview:** `npm run dev` → <http://127.0.0.1:4173> (zero dependencies, Node 18+)
 Or run `node serve.mjs` directly.
 
-**Figma:** [Skitii Website Concept](https://www.figma.com/design/a3NtD322koH98XPZVC8sX9) — cover, desktop and mobile screens, concept B, a native design-system page and the brand assets.
+**Figma:** [Skitii Website Concept](https://www.figma.com/design/a3NtD322koH98XPZVC8sX9) — native desktop and mobile screens, homepage sections, concept B, a design system (variables, styles, components, grid) and brand assets.
+
+**GitHub:** [Leaosol07/skitii-website-concept](https://github.com/Leaosol07/skitii-website-concept) (private repository)
 
 ---
 
@@ -29,9 +31,9 @@ Or run `node serve.mjs` directly.
 | Task 1 – homepage hero, How Skitii works, mobile experience | `index.html` + `concept-b.html` |
 | Task 2 – working responsive build | This repository; run the preview server |
 | Task 3 – existing website audit | `audit.html` (5 UX, 3 technical, takeover, operations, consistency) |
-| 1. Figma link | [Skitii Website Concept](https://www.figma.com/design/a3NtD322koH98XPZVC8sX9) — screens, concept B, design system and assets |
+| 1. Figma link | [Skitii Website Concept](https://www.figma.com/design/a3NtD322koH98XPZVC8sX9) — native screens, design system and assets |
 | 2. Working website preview link | Local preview at `http://127.0.0.1:4173` |
-| 3. GitHub repository or source ZIP | Git repository initialised; source ZIP in `dist/` (ignored by git) |
+| 3. GitHub repository or source ZIP | [github.com/Leaosol07/skitii-website-concept](https://github.com/Leaosol07/skitii-website-concept) (private) and the source ZIP in `dist/` |
 | 4. One-page website audit | `audit.html` |
 | 5. Design and technical explanation | `docs/DESIGN-DECISIONS.md` |
 

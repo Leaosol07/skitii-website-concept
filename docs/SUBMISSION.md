@@ -8,9 +8,9 @@
 
 | # | Requirement | Status / location |
 | --- | --- | --- |
-| 1 | Figma link with desktop and mobile designs | **Done:** [Skitii Website Concept](https://www.figma.com/design/a3NtD322koH98XPZVC8sX9) — native hero/How-it-works screens, concept B, design system, assets and reference captures. |
+| 1 | Figma link with desktop and mobile designs | **Done:** [Skitii Website Concept](https://www.figma.com/design/a3NtD322koH98XPZVC8sX9) — native hero, How-it-works, homepage sections and concept B frames; a design system with variables, styles, components and a layout grid; assets; and full-page reference captures. |
 | 2 | Working website preview link | **Local preview:** `npm run dev` → <http://127.0.0.1:4173> |
-| 3 | GitHub repository or source ZIP | Git repository initialised in this folder; source ZIP in `dist/`. Push to GitHub when a remote is available. |
+| 3 | GitHub repository or source ZIP | **Done:** [Leaosol07/skitii-website-concept](https://github.com/Leaosol07/skitii-website-concept) (private) plus the source ZIP in `dist/`. |
 | 4 | One-page website audit | `audit.html` – open in the preview and use **Print / save as PDF**. |
 | 5 | Design and technical explanation | `docs/DESIGN-DECISIONS.md` |
 
