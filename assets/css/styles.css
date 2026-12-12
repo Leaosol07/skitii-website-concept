@@ -3070,6 +3070,7 @@ body.menu-open {
 /* 19. Real-world imagery ------------------------------------------------ */
 .context {
   background: var(--white);
+  padding-top: 0;
 }
 
 .context__grid {
@@ -3151,15 +3152,19 @@ body.menu-open {
 }
 
 .statement__photo {
-  margin-top: 36px;
+  overflow: hidden;
+  max-width: 760px;
+  margin: 36px auto 0;
+  border-radius: var(--radius-md);
+  aspect-ratio: 4 / 1;
 }
 
 .statement__photo img {
   display: block;
   width: 100%;
-  max-width: 760px;
-  margin-inline: auto;
-  border-radius: var(--radius-md);
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0%;
 }
 
 @media (max-width: 1080px) {
