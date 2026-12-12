@@ -1245,6 +1245,12 @@ body.menu-open {
   height: 22px;
 }
 
+.viz__sensor > div > span {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--slate-500);
+}
+
 .viz__sensor strong {
   display: block;
   font-family: var(--font-display);
