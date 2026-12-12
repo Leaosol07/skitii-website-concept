@@ -3151,17 +3151,44 @@ body.menu-open {
   color: var(--slate-500);
 }
 
-.statement__photo {
-  overflow: hidden;
-  max-width: 860px;
-  margin: 36px auto 0;
-  border-radius: var(--radius-md);
+.statement__founders {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(24px, 5vw, 56px);
+  margin-top: 40px;
 }
 
-.statement__photo img {
-  display: block;
-  width: 100%;
-  height: auto;
+.founder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  max-width: 220px;
+  margin: 0;
+}
+
+.founder img {
+  width: 88px;
+  height: 88px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.founder figcaption {
+  display: grid;
+  gap: 2px;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.founder figcaption strong {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--white);
 }
 
 @media (max-width: 1080px) {
