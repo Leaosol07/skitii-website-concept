@@ -13,6 +13,9 @@
     <link rel="stylesheet" href="assets/css/styles.css" />
     <script>
       document.documentElement.classList.add("js");
+      window.addEventListener("load", () => {
+        window.setTimeout(() => document.documentElement.classList.add("reveal-fallback"), 2500);
+      });
     </script>
   </head>
   <body>
