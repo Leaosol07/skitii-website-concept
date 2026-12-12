@@ -46,7 +46,7 @@ Or run `node serve.mjs` directly.
 - **Hero B (alternative):** a centred editorial composition with a wide signal ribbon, for campaign or investor moments.
 - **How Skitii works:** an accessible three-tab explanation of **Sense → Adapt → Record**, each with clinician-first copy, a small interface illustration and a clinical note.
 - **Motion:** hand-authored Lottie animations (the hero signal ribbon and the adaptive loop) are lazy-loaded with the lightweight Lottie player. A Rive slot (`assets/js/rive-slot.js` + `assets/rive/README.md`) is wired and activates as soon as an authored `.riv` is supplied.
-- **Imagery:** no stock oncology photography or invented hardware. The visuals are restrained HRV/data interfaces, plus the official Skitii device-set image, consistent with the brand guidance.
+- **Imagery:** approved public Skitii photography (the clinical consultation and the founders) and the official device-set image, rather than stock or invented hardware. HRV/data visuals stay restrained, consistent with the brand guidance.
 
 ## Technical approach
 

@@ -3067,6 +3067,122 @@ body.menu-open {
   }
 }
 
+/* 19. Real-world imagery ------------------------------------------------ */
+.context {
+  background: var(--white);
+}
+
+.context__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  gap: clamp(32px, 6vw, 72px);
+  align-items: center;
+}
+
+.context__media {
+  margin: 0;
+}
+
+.context__media picture {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-lg);
+  background: var(--aqua-50);
+  box-shadow: var(--shadow-md);
+}
+
+.context__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.context__media figcaption {
+  margin-top: 10px;
+  font-size: 0.6875rem;
+  color: var(--slate-400);
+}
+
+.context__copy h2 {
+  margin-top: 18px;
+  font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem);
+  letter-spacing: -0.035em;
+}
+
+.context__copy > p:not(.eyebrow):not(.context__note) {
+  max-width: 52ch;
+  margin-top: 18px;
+  color: var(--slate-600);
+}
+
+.context__list {
+  display: grid;
+  gap: 10px;
+  margin-top: 24px;
+  list-style: none;
+}
+
+.context__list li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 0.9375rem;
+  color: var(--ink-700);
+}
+
+.context__list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--teal-600);
+}
+
+.context__note {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 0.75rem;
+  color: var(--slate-500);
+}
+
+.statement__photo {
+  margin-top: 36px;
+}
+
+.statement__photo img {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  margin-inline: auto;
+  border-radius: var(--radius-md);
+}
+
+@media (max-width: 1080px) {
+  .context__grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .context__media picture {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 640px) {
+  .context__media picture {
+    aspect-ratio: 4 / 3;
+  }
+
+  .statement__photo {
+    margin-top: 28px;
+  }
+}
+
 @media print {
   .site-header,
   .site-footer,

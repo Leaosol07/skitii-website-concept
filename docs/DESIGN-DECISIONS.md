@@ -22,7 +22,7 @@ The existing site's strongest asset is the human mission. Its weakest points are
 
 **Typography.** Manrope carries the display voice – geometric, modern and medical without feeling cold. Inter carries the reading voice. Both are self-hosted variable fonts (latin subset) with a system fallback. The existing site mixes Times New Roman with Inter in the hero; normalising that is one of the simplest visual upgrades.
 
-**Visual language.** The brand guide warns against distressing patient photography, exaggerated AI imagery, invented hardware and wellness clichés. I deliberately used **no stock photography and no hardware renders**. The only product visual is a restrained, clearly labelled interface illustration: HRV trace, adaptive score, RMSSD, and the Sense/Adapt/Record loop. This is honest, lightweight, and consistent with "restrained HRV/data visualisations".
+**Visual language.** The brand guide warns against distressing patient photography, exaggerated AI imagery, invented hardware and wellness clichés. I used **Skitii's own approved public photography** for the clinical context and the founders, rather than stock imagery, and built no hardware renders. The product visual is a restrained, clearly labelled interface illustration: HRV trace, adaptive score, RMSSD, and the Sense/Adapt/Record loop. This is honest, lightweight, and consistent with "restrained HRV/data visualisations".
 
 **Layout.** Generous white space, a 1200 px content measure, large but controlled display type, hairline borders, one soft shadow for cards, and a subtle dot grid/radial glow in the hero instead of a busy image.
 
@@ -153,7 +153,7 @@ The copy follows the brand guide:
 ## 13. What I intentionally did not do
 
 - I did not copy the live site's full content into the redesign; the brief is limited to hero + How it works.
-- I did not invent hardware renders, patient photography or clinical data.
+- I did not invent hardware renders, patient photography or clinical data; the photography is Skitii's own public imagery.
 - I did not add a full animation framework: Lottie is lazy-loaded from a local player, and the Rive runtime loads only when a real `.riv` asset exists.
 - I did not make unverified medical claims to make the page sound stronger.
 - I did not modify the live website.
