@@ -284,11 +284,71 @@ async function organiseForHandoff() {
   return log;
 }
 
+async function makeSubmissionPage() {
+  const log = { moved: [], pages: [], selected: [], errors: [] };
+  const pageByName = (prefix) => figma.root.children.find((p) => p.name.startsWith(prefix));
+  const screens = pageByName("01");
+  const assets = pageByName("03");
+  if (!screens || !assets) return { error: "Pages 01 and 03 are required" };
+
+  try {
+    // Read the reference nodes while the Screens page is current.
+    await figma.setCurrentPageAsync(screens);
+    const children = [...figma.currentPage.children];
+    const refIds = children.filter((n) => n.name.startsWith("REFERENCE · ") || n.name.startsWith("REFERENCE CAPTURES")).map((n) => n.id);
+
+    // Move them to the assets page, in a single row, labels above each capture.
+    await figma.setCurrentPageAsync(assets);
+    const target = figma.currentPage;
+    target.name = "03 · Assets & reference";
+    log.pages.push(target.name);
+
+    let x = 0;
+    let pendingLabel = null;
+    for (const id of refIds) {
+      const node = await figma.getNodeByIdAsync(id);
+      if (!node) continue;
+      target.appendChild(node);
+      if (node.type === "TEXT") {
+        if (node.name.startsWith("REFERENCE CAPTURES")) {
+          node.x = 0;
+          node.y = 1080;
+          pendingLabel = null;
+        } else {
+          pendingLabel = node;
+        }
+        continue;
+      }
+      node.x = x;
+      node.y = 1160;
+      if (pendingLabel) {
+        pendingLabel.x = x;
+        pendingLabel.y = 1120;
+        pendingLabel = null;
+      }
+      x += node.width + 80;
+      log.moved.push(node.name);
+    }
+
+    // Screens page becomes the submission page.
+    await figma.setCurrentPageAsync(screens);
+    figma.currentPage.name = "01 · Final screens";
+    log.pages.push(figma.currentPage.name);
+    const finals = figma.currentPage.children.filter((n) => n.name.startsWith("FINAL · "));
+    figma.currentPage.selection = finals;
+    log.selected = finals.map((n) => n.name);
+  } catch (e) {
+    log.errors.push(e.message);
+  }
+  return log;
+}
+
 async function verifyHandoff() {
   const pageByName = (prefix) => figma.root.children.find((p) => p.name.startsWith(prefix));
   const ds = pageByName("02");
   const screens = pageByName("01");
-  const report = { pages: figma.root.children.map((p) => p.name), screens: {}, designSystem: {} };
+  const assets = pageByName("03");
+  const report = { pages: figma.root.children.map((p) => p.name), screens: {}, designSystem: {}, assets: {} };
   if (screens) {
     await figma.setCurrentPageAsync(screens);
     const children = figma.currentPage.children;
@@ -304,6 +364,10 @@ async function verifyHandoff() {
     report.designSystem.topLevel = children.map((n) => n.name);
     report.designSystem.chipInsideRoot = !!(root && root.findAll((n) => n.name === "Chip / Status").length);
   }
+  if (assets) {
+    await figma.setCurrentPageAsync(assets);
+    report.assets.referenceCount = figma.currentPage.children.filter((n) => n.name.startsWith("REFERENCE · ")).length;
+  }
   return report;
 }
 
@@ -315,6 +379,8 @@ figma.ui.onmessage = async (msg) => {
       figma.ui.postMessage({ type: 'result', action: 'annotate', payload: await addAnnotations() });
     } else if (msg.type === 'organise') {
       figma.ui.postMessage({ type: 'result', action: 'organise', payload: await organiseForHandoff() });
+    } else if (msg.type === 'submission') {
+      figma.ui.postMessage({ type: 'result', action: 'submission', payload: await makeSubmissionPage() });
     } else if (msg.type === 'verify') {
       figma.ui.postMessage({ type: 'result', action: 'verify', payload: await verifyHandoff() });
     } else if (msg.type === 'link-color') {
