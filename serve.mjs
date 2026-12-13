@@ -3,7 +3,7 @@
  * Usage: node serve.mjs  (or npm run dev)
  */
 import { createServer } from "node:http";
-import { readFile, stat } from "node:fs/promises";
+import { mkdir, readFile, stat, writeFile } from "node:fs/promises";
 import { extname, join, normalize, resolve, sep } from "node:path";
 
 const root = resolve(process.cwd());
@@ -33,6 +33,22 @@ const server = createServer(async (request, response) => {
   try {
     const url = new URL(request.url ?? "/", `http://${request.headers.host ?? "localhost"}`);
     let pathname = decodeURIComponent(url.pathname);
+
+    // Dev-only endpoint: the browser page posts an extracted UI spec here so it
+    // can be saved without going through the MCP size limits.
+    if (request.method === "POST" && pathname === "/__save-spec") {
+      const chunks = [];
+      for await (const chunk of request) chunks.push(chunk);
+      const body = Buffer.concat(chunks).toString("utf8");
+      const name = (url.searchParams.get("name") || "spec").replace(/[^a-zA-Z0-9_-]/g, "-");
+      const dir = join(root, "design", "specs");
+      await mkdir(dir, { recursive: true });
+      await writeFile(join(dir, name + ".json"), body, "utf8");
+      response.writeHead(200, { "content-type": "application/json" });
+      response.end(JSON.stringify({ ok: true, name, bytes: body.length }));
+      return;
+    }
+
     if (pathname.endsWith("/")) pathname += "index.html";
 
     let filePath = resolve(join(root, normalize(pathname)));
