@@ -1,10 +1,30 @@
 # Figma consistency & annotations plan
 
-Status: **Figma access is currently blocked** by the Starter-plan Figma MCP call limit.
-This document is the exact, ready-to-apply plan for the consistency pass and the
-annotations; it is also the record of what the Figma file should contain.
+Status: **Figma canvas edits are currently blocked** by the Starter-plan Figma MCP call limit.
+The REST API is read-only for canvas content, so the cleanup is packaged as a one-click
+action in the local plugin (`figma-plugin/`): **Organise for handoff**.
 
-The website (HTML/CSS) is the source of truth. The Figma file must match it.
+## Handoff structure (definition of final)
+
+| Label | Meaning |
+| --- | --- |
+| `FINAL · …` | Editable design source: native frames with layers, text, components. Use for dev specs. |
+| `REFERENCE · …` | Exact renders of the deployed website. Locked. Visual comparison only. |
+| `Skitii · Design system` | Tokens, styles, variables, grid and components. |
+| `Skitii · Assets` | Official logo, device image, founder portraits, social card. |
+
+The plugin applies this structure automatically: it prefixes names, locks the capture
+frames, moves `Concept B / Hero · Mobile` back to the Screens page, moves `Chip / Status`
+inside the design-system frame, and adds a `File map · legend` text block.
+
+A pinned comment with the same file map was posted on the Cover frame (via REST).
+
+## Audit findings (REST, read-only)
+
+- `Concept B / Hero · Mobile` was on the **Design system** page, not the Screens page.
+- `Chip / Status` overlapped the `Skitii · Design system` root frame.
+- Five full-page captures sat beside partial native frames with no final/reference distinction.
+- Frame widths mixed 1440 (native), 1425 (captures, browser scrollbar) and 390 (mobile).
 
 ---
 

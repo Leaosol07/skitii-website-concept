@@ -160,12 +160,103 @@ async function linkTextStyles() {
   return { linked, missed };
 }
 
+async function organiseForHandoff() {
+  const log = { renamed: [], moved: [], locked: [], skipped: [], errors: [] };
+  const screens = figma.root.children.find((p) => p.name.startsWith("01"));
+  const ds = figma.root.children.find((p) => p.name.startsWith("02"));
+  if (!screens) return { error: "Screens page not found" };
+
+  const FINAL = "FINAL";
+  const REF = "REFERENCE";
+
+  const rename = (node, prefix) => {
+    if (!node) return;
+    if (node.name.startsWith(prefix + " · ")) {
+      log.skipped.push(node.name);
+      return;
+    }
+    const base = node.name.replace(/^(FINAL|REFERENCE) · /, "");
+    node.name = prefix + " · " + base;
+    log.renamed.push(node.name);
+  };
+
+  try {
+    // 1. Move Concept B mobile back to the Screens page if it drifted.
+    let cbMobile = null;
+    if (ds) cbMobile = ds.children.find((n) => n.name.includes("Concept B / Hero · Mobile"));
+    if (!cbMobile) cbMobile = screens.children.find((n) => n.name.includes("Concept B / Hero · Mobile"));
+    if (cbMobile && cbMobile.parent === ds) {
+      await figma.setCurrentPageAsync(screens);
+      screens.appendChild(cbMobile);
+      cbMobile.x = 1560;
+      cbMobile.y = 4460;
+      log.moved.push("Concept B / Hero · Mobile → 01 · Screens");
+    }
+
+    // 2. Label native screens as FINAL and captures as REFERENCE (locked).
+    const finalNames = ["Home / Hero · Desktop", "Home / Hero · Mobile", "How it works · Desktop", "How it works · Mobile", "Concept B / Hero · Desktop", "Concept B / Hero · Mobile", "Homepage · Sections 01–05 · Desktop", "Homepage · Sections 01–05 · Mobile"];
+    for (const n of screens.children) {
+      const base = n.name.replace(/^(FINAL|REFERENCE) · /, "");
+      if (finalNames.includes(base)) rename(n, FINAL);
+      else if (base.startsWith("Capture /")) {
+        rename(n, REF);
+        if (!n.locked) {
+          n.locked = true;
+          log.locked.push(n.name);
+        }
+      }
+    }
+
+    // 3. Tidy the capture labels.
+    for (const n of screens.children) {
+      if (n.type !== "TEXT") continue;
+      if (/^(HOMEPAGE|CONCEPT B|WEBSITE AUDIT)/.test(n.name)) n.name = n.name.replace(/^(HOMEPAGE|CONCEPT B|WEBSITE AUDIT)/, "REFERENCE · $1");
+      if (n.name === "Reference captures") n.name = "REFERENCE CAPTURES · exact website renders (locked)";
+    }
+
+    // 4. Put the Chip component inside the design-system frame.
+    if (ds) {
+      await figma.setCurrentPageAsync(ds);
+      const root = ds.children.find((n) => n.name.startsWith("Skitii · Design system"));
+      const chip = ds.children.find((n) => n.name === "Chip / Status");
+      if (root && chip && chip.parent === ds) {
+        root.appendChild(chip);
+        chip.x = 80;
+        chip.y = 1480;
+        log.moved.push("Chip / Status → inside design-system frame");
+      }
+      await figma.setCurrentPageAsync(screens);
+    }
+
+    // 5. A file-map legend on the Screens page, created once.
+    if (!screens.children.some((n) => n.name === "File map · legend")) {
+      const legend = figma.createText();
+      await figma.loadFontAsync({ family: "Inter", style: "Regular" });
+      legend.fontName = { family: "Inter", style: "Regular" };
+      legend.fontSize = 12;
+      legend.characters = "FILE MAP\n\nFINAL · editable design source (dev specs, layers, components).\nREFERENCE · exact renders of the deployed website, locked for visual comparison only.\n\nLive site: https://leaosol07.github.io/skitii-website-concept/";
+      legend.fills = [{ type: "SOLID", color: { r: 0.32, g: 0.39, b: 0.47 } }];
+      legend.name = "File map · legend";
+      screens.appendChild(legend);
+      legend.x = 1560;
+      legend.y = 700;
+      log.moved.push("File map · legend added");
+    }
+  } catch (e) {
+    log.errors.push(e.message);
+  }
+
+  return log;
+}
+
 figma.ui.onmessage = async (msg) => {
   try {
     if (msg.type === 'audit') {
       figma.ui.postMessage({ type: 'result', action: 'audit', payload: await pageAudit() });
     } else if (msg.type === 'annotate') {
       figma.ui.postMessage({ type: 'result', action: 'annotate', payload: await addAnnotations() });
+    } else if (msg.type === 'organise') {
+      figma.ui.postMessage({ type: 'result', action: 'organise', payload: await organiseForHandoff() });
     } else if (msg.type === 'link-color') {
       figma.ui.postMessage({ type: 'result', action: 'link-color', payload: await linkColorStyles() });
     } else if (msg.type === 'link-text') {
