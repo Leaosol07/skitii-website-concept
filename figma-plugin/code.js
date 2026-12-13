@@ -351,67 +351,82 @@ async function useCapturesAsFinal() {
   if (!screens || !assets) return { error: "Pages 01 and 03 are required" };
 
   try {
-    await figma.setCurrentPageAsync(screens);
-    const children = [...figma.currentPage.children];
-    const captures = children.filter((n) => n.type === "FRAME" && n.name.includes("Capture / "));
-    const natives = children.filter((n) => n.type === "FRAME" && (n.name.startsWith("FINAL · ") || n.name.startsWith("WORKING · ")));
-
-    // 1. The exact captures become FINAL.
-    for (const c of captures) {
-      const base = c.name.replace(/^(FINAL|REFERENCE) · /, "").replace("Capture / ", "").trim();
-      const isAudit = /audit/i.test(base);
-      c.name = "FINAL · " + base + (isAudit ? " (document)" : " (exact)");
-      log.renamed.push(c.name);
+    // Collect the target nodes from wherever they currently live.
+    const captureIds = [];
+    const labelIds = [];
+    const headingIds = [];
+    const codeIds = [];
+    for (const page of figma.root.children) {
+      await figma.setCurrentPageAsync(page);
+      for (const n of figma.currentPage.children) {
+        if (n.type === "FRAME" && n.name.includes("Capture / ")) captureIds.push(n.id);
+        else if (n.type === "TEXT" && !n.name.startsWith("FINAL · ") && /^(REFERENCE · )?(HOMEPAGE|CONCEPT B|WEBSITE AUDIT)/.test(n.name)) labelIds.push(n.id);
+        else if (n.type === "TEXT" && n.name.includes("REFERENCE CAPTURES")) headingIds.push(n.id);
+        else if (n.type === "CODE_INSTANCE" && page.id === screens.id) codeIds.push(n.id);
+      }
     }
 
-    // 2. Move the native reconstructions to the assets page as WORKING specs.
-    if (natives.length) {
+    // Move captures and their labels onto the final page.
+    await figma.setCurrentPageAsync(screens);
+    const finalPage = figma.currentPage;
+    let x = 2000;
+    for (const id of captureIds) {
+      const node = await figma.getNodeByIdAsync(id);
+      if (!node) continue;
+      if (node.locked) node.locked = false;
+      finalPage.appendChild(node);
+      const base = node.name.replace(/^(FINAL|REFERENCE) · /, "").replace("Capture / ", "").trim();
+      const isAudit = /audit/i.test(base);
+      node.name = "FINAL · " + base + (isAudit ? " (document)" : " (exact)");
+      node.x = x;
+      node.y = 120;
+      node.locked = true;
+      x += node.width + 200;
+      log.renamed.push(node.name);
+    }
+    for (const id of labelIds) {
+      const node = await figma.getNodeByIdAsync(id);
+      if (!node) continue;
+      finalPage.appendChild(node);
+      node.name = "FINAL · " + node.name.replace(/^(REFERENCE|FINAL) · /, "");
+      node.x = 2000;
+      node.y = 80;
+      log.renamed.push(node.name);
+    }
+    for (const id of headingIds) {
+      const node = await figma.getNodeByIdAsync(id);
+      if (!node) continue;
+      finalPage.appendChild(node);
+      node.name = "FINAL SCREENS · exact website renders (locked)";
+      node.x = 2000;
+      node.y = 40;
+      log.renamed.push(node.name);
+    }
+
+    // The blank code layer belongs in the working area, not on the final page.
+    if (codeIds.length) {
       await figma.setCurrentPageAsync(assets);
-      const target = figma.currentPage;
-      target.name = "03 · Assets & working specs";
-      let yDesktop = 1200;
-      let yMobile = 1200;
-      for (const n of natives) {
-        const node = await figma.getNodeByIdAsync(n.id);
+      const workPage = figma.currentPage;
+      let y = workPage.children.reduce((max, n) => Math.max(max, n.y + n.height), 1200) + 100;
+      for (const id of codeIds) {
+        const node = await figma.getNodeByIdAsync(id);
         if (!node) continue;
-        target.appendChild(node);
-        const base = node.name.replace(/^(FINAL|WORKING) · /, "");
-        node.name = "WORKING · " + base;
-        if (node.width > 700) {
-          node.x = 0;
-          node.y = yDesktop;
-          yDesktop += node.height + 100;
-        } else {
-          node.x = 1560;
-          node.y = yMobile;
-          yMobile += node.height + 100;
-        }
+        workPage.appendChild(node);
+        node.name = "WORKING · " + node.name;
+        node.x = 0;
+        node.y = y;
+        y += node.height + 100;
         log.moved.push(node.name);
       }
-      if (!target.children.some((c) => c.name === "Working specs · heading")) {
-        await figma.loadFontAsync({ family: "Inter", style: "Semi Bold" });
-        const heading = figma.createText();
-        heading.fontName = { family: "Inter", style: "Semi Bold" };
-        heading.fontSize = 16;
-        heading.characters = "WORKING SPECS · editable reconstructions (not final)";
-        heading.fills = [{ type: "SOLID", color: { r: 0.32, g: 0.39, b: 0.47 } }];
-        heading.name = "Working specs · heading";
-        target.appendChild(heading);
-        heading.x = 0;
-        heading.y = 1140;
-      }
     }
 
-    // 3. Labels, heading and legend on the screens page.
+    // Update the page names and the legend.
     await figma.setCurrentPageAsync(screens);
-    figma.currentPage.name = "01 · Final screens";
-    for (const n of figma.currentPage.children) {
-      if (n.type !== "TEXT") continue;
-      if (n.name.startsWith("REFERENCE · ")) n.name = n.name.replace(/^REFERENCE · /, "FINAL · ");
-      if (n.name.startsWith("REFERENCE CAPTURES")) n.name = "FINAL SCREENS · exact website renders (locked)";
-      if (n.name === "File map · legend") {
-        n.characters = "FILE MAP\n\nFINAL - exact renders of the deployed website (this page).\nWORKING - editable reconstructions of the UI (page 03), useful for specs but partial.\nDESIGN SYSTEM - tokens, styles, components (page 02).\n\nLive site: https://leaosol07.github.io/skitii-website-concept/";
-      }
+    finalPage.name = "01 · Final screens";
+    assets.name = "03 · Assets & working specs";
+    const legend = finalPage.children.find((n) => n.type === "TEXT" && n.name === "File map · legend");
+    if (legend) {
+      legend.characters = "FILE MAP\n\nFINAL - exact renders of the deployed website (this page).\nWORKING - editable reconstructions of the UI (page 03), useful for specs but partial.\nDESIGN SYSTEM - tokens, styles, components (page 02).\n\nLive site: https://leaosol07.github.io/skitii-website-concept/";
     }
   } catch (e) {
     log.errors.push(e.message);
