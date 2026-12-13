@@ -7,7 +7,9 @@ Or run `node serve.mjs` directly.
 
 **Figma:** [Skitii Website Concept](https://www.figma.com/design/a3NtD322koH98XPZVC8sX9) — native desktop and mobile screens, homepage sections, concept B, a design system (variables, styles, components, grid) and brand assets.
 
-**GitHub:** [Leaosol07/skitii-website-concept](https://github.com/Leaosol07/skitii-website-concept) (private repository)
+**GitHub:** [Leaosol07/skitii-website-concept](https://github.com/Leaosol07/skitii-website-concept) (public repository)
+
+**Live site:** https://leaosol07.github.io/skitii-website-concept/ (GitHub Pages)
 
 ---
 
@@ -32,7 +34,7 @@ Or run `node serve.mjs` directly.
 | Task 2 – working responsive build | This repository; run the preview server |
 | Task 3 – existing website audit | `audit.html` (5 UX, 3 technical, takeover, operations, consistency) |
 | 1. Figma link | [Skitii Website Concept](https://www.figma.com/design/a3NtD322koH98XPZVC8sX9) — native screens, design system and assets |
-| 2. Working website preview link | Local preview at `http://127.0.0.1:4173` |
+| 2. Working website preview link | **Live:** https://leaosol07.github.io/skitii-website-concept/ · local: `http://127.0.0.1:4173` |
 | 3. GitHub repository or source ZIP | [github.com/Leaosol07/skitii-website-concept](https://github.com/Leaosol07/skitii-website-concept) (private) and the source ZIP in `dist/` |
 | 4. One-page website audit | `audit.html` |
 | 5. Design and technical explanation | `docs/DESIGN-DECISIONS.md` |
