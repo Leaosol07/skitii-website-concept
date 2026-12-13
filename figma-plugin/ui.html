@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      :root {
+        --ink: #142c46;
+        --teal: #17a9a0;
+        --aqua: #e8f7f5;
+        --slate: #536477;
+        --line: #dde8e7;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        padding: 18px;
+        font: 12px/1.55 Inter, -apple-system, "Segoe UI", sans-serif;
+        color: var(--ink);
+      }
+      h1 { margin: 0 0 2px; font-size: 16px; letter-spacing: -0.01em; }
+      p.lead { margin: 0 0 14px; color: var(--slate); }
+      .btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+      button {
+        padding: 9px 10px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: #fff;
+        color: var(--ink);
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+        text-align: left;
+      }
+      button:hover { border-color: var(--teal); }
+      button.primary { background: var(--teal); border-color: var(--teal); color: #071624; }
+      button.warn { border-color: #f0c9c4; color: #8a2b20; }
+      button:disabled { opacity: 0.5; cursor: default; }
+      pre {
+        margin: 0;
+        padding: 12px;
+        max-height: 300px;
+        overflow: auto;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--aqua);
+        font: 10px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .hint { margin-top: 10px; color: var(--slate); font-size: 10px; }
+    </style>
+  </head>
+  <body>
+    <h1>Skitii consistency audit</h1>
+    <p class="lead">Checks the current page against the website's design tokens. Runs locally, no MCP quota.</p>
+
+    <div class="btns">
+      <button class="primary" data-action="audit">Run audit</button>
+      <button data-action="annotate">Add annotations</button>
+      <button data-action="link-color">Link colour styles</button>
+      <button class="warn" data-action="link-text">Link text styles</button>
+    </div>
+
+    <pre id="out">Pick an action to begin.</pre>
+    <p class="hint">Text-style linking can shift layout slightly, so it is opt-in. Audit first, then annotate.</p>
+
+    <script>
+      const out = document.getElementById("out");
+      const buttons = [...document.querySelectorAll("button[data-action]")];
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          buttons.forEach((b) => (b.disabled = true));
+          out.textContent = "Running…";
+          parent.postMessage({ pluginMessage: { type: button.dataset.action } }, "*");
+        });
+      });
+
+      window.onmessage = (event) => {
+        const msg = event.data.pluginMessage;
+        if (!msg || msg.type !== "result") return;
+        buttons.forEach((b) => (b.disabled = false));
+        out.textContent = JSON.stringify(msg.payload, null, 2);
+      };
+    </script>
+  </body>
+</html>
