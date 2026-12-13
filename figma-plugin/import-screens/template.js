@@ -3,125 +3,145 @@
 
 const SPECS = /*__SPECS__*/[];
 
-(async () => {
+figma.showUI(__html__, { width: 380, height: 430, themeColors: true });
+
+const fontsLoaded = new Set();
+const imageCache = {};
+
+const styleFor = (family, weight, italic) => {
+  const fam = /Manrope/i.test(family) ? "Manrope" : "Inter";
+  const w = String(weight || 400);
+  let style;
+  if (fam === "Manrope") {
+    style = { 400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold", 800: "ExtraBold" }[w] || "Regular";
+  } else {
+    style = { 300: "Light", 400: "Regular", 500: "Medium", 600: "Semi Bold", 700: "Bold", 800: "Extra Bold" }[w] || "Regular";
+  }
+  if (italic) style += " Italic";
+  return { family: fam, style };
+};
+
+const loadFont = async (font) => {
+  const key = font.family + "/" + font.style;
+  if (fontsLoaded.has(key)) return font;
+  try {
+    await figma.loadFontAsync(font);
+  } catch (e) {
+    font = { family: font.family, style: "Regular" };
+    await figma.loadFontAsync(font);
+  }
+  fontsLoaded.add(key);
+  return font;
+};
+
+const solid = (c) => ({ type: "SOLID", color: { r: c.r, g: c.g, b: c.b }, opacity: c.a == null ? 1 : c.a });
+
+const makeImage = (src) => {
+  if (imageCache[src]) return imageCache[src];
+  const bin = atob(src.split(",")[1]);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
+  const image = figma.createImage(bytes);
+  imageCache[src] = image;
+  return image;
+};
+
+async function importScreen(index, skipImages) {
+  const spec = SPECS[index];
   const page = figma.root.children.find((p) => p.name.startsWith("01")) || figma.currentPage;
   await figma.setCurrentPageAsync(page);
 
-  const fontsLoaded = new Set();
-  const imageCache = {};
-  const created = [];
+  const frameName = "FINAL · EDITABLE · " + spec.name;
+  const previous = page.children.find((n) => n.name === frameName);
+  if (previous) previous.remove();
+
   let y = 1200;
   for (const child of page.children) y = Math.max(y, child.y + child.height + 400);
+  let x = 0;
+  for (let i = 0; i < index; i += 1) x += SPECS[i].width + 300;
 
-  const styleFor = (family, weight, italic) => {
-    const fam = /Manrope/i.test(family) ? "Manrope" : "Inter";
-    const w = String(weight || 400);
-    let style;
-    if (fam === "Manrope") {
-      style = { 400: "Regular", 500: "Medium", 600: "SemiBold", 700: "Bold", 800: "ExtraBold" }[w] || "Regular";
-    } else {
-      style = { 300: "Light", 400: "Regular", 500: "Medium", 600: "Semi Bold", 700: "Bold", 800: "Extra Bold" }[w] || "Regular";
-    }
-    if (italic) style += " Italic";
-    return { family: fam, style };
-  };
+  const frame = figma.createFrame();
+  frame.name = frameName;
+  frame.resize(spec.width, spec.height);
+  frame.x = x;
+  frame.y = y;
+  frame.fills = [{ type: "SOLID", color: { r: 1, g: 1, b: 1 } }];
+  frame.clipsContent = true;
+  page.appendChild(frame);
 
-  const loadFont = async (font) => {
-    const key = font.family + "/" + font.style;
-    if (fontsLoaded.has(key)) return font;
+  let done = 0;
+  for (const op of spec.ops) {
     try {
-      await figma.loadFontAsync(font);
-    } catch (e) {
-      font = { family: font.family, style: "Regular" };
-      await figma.loadFontAsync(font);
-    }
-    fontsLoaded.add(key);
-    return font;
-  };
-
-  const solid = (c) => ({ type: "SOLID", color: { r: c.r, g: c.g, b: c.b }, opacity: c.a == null ? 1 : c.a });
-
-  const makeImage = (src) => {
-    if (imageCache[src]) return imageCache[src];
-    const bin = atob(src.split(",")[1]);
-    const bytes = new Uint8Array(bin.length);
-    for (let i = 0; i < bin.length; i += 1) bytes[i] = bin.charCodeAt(i);
-    const image = figma.createImage(bytes);
-    imageCache[src] = image;
-    return image;
-  };
-
-  for (const spec of SPECS) {
-    const frame = figma.createFrame();
-    frame.name = "FINAL · EDITABLE · " + spec.name;
-    frame.resize(spec.width, spec.height);
-    frame.x = x;
-    frame.y = y;
-    frame.fills = [{ type: "SOLID", color: { r: 1, g: 1, b: 1 } }];
-    frame.clipsContent = true;
-    page.appendChild(frame);
-    created.push(frame.id);
-
-    for (const op of spec.ops) {
-      try {
-        if (op.t === "rect") {
-          const r = figma.createRectangle();
-          r.resize(Math.max(0.01, op.w), Math.max(0.01, op.h));
-          if (op.radius) r.cornerRadius = op.radius;
-          r.fills = op.fill ? [solid(op.fill)] : [];
-          if (op.stroke) {
-            r.strokes = [solid(op.stroke)];
-            r.strokeWeight = op.sw || 1;
-          }
-          if (op.shadow) {
-            r.effects = [{
-              type: "DROP_SHADOW",
-              color: { r: op.shadow.color.r, g: op.shadow.color.g, b: op.shadow.color.b, a: op.shadow.color.a },
-              offset: { x: op.shadow.x, y: op.shadow.y },
-              radius: op.shadow.blur,
-              spread: op.shadow.spread,
-              visible: true,
-              blendMode: "NORMAL",
-            }];
-          }
-          frame.appendChild(r);
-          r.x = op.x;
-          r.y = op.y;
-        } else if (op.t === "img") {
-          const image = makeImage(op.src);
-          const r = figma.createRectangle();
-          r.resize(Math.max(0.01, op.w), Math.max(0.01, op.h));
-          r.fills = [{ type: "IMAGE", imageHash: image.hash, scaleMode: "FILL" }];
-          frame.appendChild(r);
-          r.x = op.x;
-          r.y = op.y;
-        } else if (op.t === "text") {
-          const font = await loadFont(styleFor(op.family, op.weight, op.italic));
-          const t = figma.createText();
-          t.fontName = font;
-          t.characters = op.s;
-          t.fontSize = Math.max(1, op.size);
-          t.lineHeight = { unit: "PIXELS", value: Math.max(1, op.lh) };
-          t.letterSpacing = { unit: "PIXELS", value: op.ls || 0 };
-          t.fills = [solid(op.color)];
-          t.textAlignHorizontal = ({ left: "LEFT", start: "LEFT", center: "CENTER", right: "RIGHT", end: "RIGHT", justify: "JUSTIFIED" })[op.align] || "LEFT";
-          t.textAlignVertical = op.valign === "center" ? "CENTER" : "TOP";
-          if (op.decoration === "underline") t.textDecoration = "UNDERLINE";
-          t.textAutoResize = "NONE";
-          t.resize(Math.max(1, op.w), Math.max(1, op.h));
-          frame.appendChild(t);
-          t.x = op.x;
-          t.y = op.y;
+      if (op.t === "rect") {
+        const r = figma.createRectangle();
+        r.resize(Math.max(0.01, op.w), Math.max(0.01, op.h));
+        if (op.radius) r.cornerRadius = op.radius;
+        r.fills = op.fill ? [solid(op.fill)] : [];
+        if (op.stroke) {
+          r.strokes = [solid(op.stroke)];
+          r.strokeWeight = op.sw || 1;
         }
-      } catch (e) {
-        // Keep importing the rest of the screen.
+        if (op.shadow) {
+          r.effects = [{
+            type: "DROP_SHADOW",
+            color: { r: op.shadow.color.r, g: op.shadow.color.g, b: op.shadow.color.b, a: op.shadow.color.a },
+            offset: { x: op.shadow.x, y: op.shadow.y },
+            radius: op.shadow.blur,
+            spread: op.shadow.spread,
+            visible: true,
+            blendMode: "NORMAL",
+          }];
+        }
+        frame.appendChild(r);
+        r.x = op.x;
+        r.y = op.y;
+      } else if (op.t === "img") {
+        if (skipImages) continue;
+        const image = makeImage(op.src);
+        const r = figma.createRectangle();
+        r.resize(Math.max(0.01, op.w), Math.max(0.01, op.h));
+        r.fills = [{ type: "IMAGE", imageHash: image.hash, scaleMode: "FILL" }];
+        frame.appendChild(r);
+        r.x = op.x;
+        r.y = op.y;
+      } else if (op.t === "text") {
+        const font = await loadFont(styleFor(op.family, op.weight, op.italic));
+        const t = figma.createText();
+        t.fontName = font;
+        t.characters = op.s;
+        t.fontSize = Math.max(1, op.size);
+        t.lineHeight = { unit: "PIXELS", value: Math.max(1, op.lh) };
+        t.letterSpacing = { unit: "PIXELS", value: op.ls || 0 };
+        t.fills = [solid(op.color)];
+        t.textAlignHorizontal = ({ left: "LEFT", start: "LEFT", center: "CENTER", right: "RIGHT", end: "RIGHT", justify: "JUSTIFIED" })[op.align] || "LEFT";
+        t.textAlignVertical = op.valign === "center" ? "CENTER" : "TOP";
+        if (op.decoration === "underline") t.textDecoration = "UNDERLINE";
+        t.textAutoResize = "NONE";
+        t.resize(Math.max(1, op.w), Math.max(1, op.h));
+        frame.appendChild(t);
+        t.x = op.x;
+        t.y = op.y;
       }
+    } catch (e) {
+      // Keep going: one bad layer should not stop the screen.
     }
-    x += spec.width + 300;
+    done += 1;
+    if (done % 25 === 0) {
+      figma.ui.postMessage({ type: "progress", index, done, total: spec.ops.length });
+    }
   }
 
-  figma.viewport.scrollAndZoomIntoView(created.map((id) => {
-    return page.findOne((n) => n.id === id);
-  }).filter(Boolean));
-  figma.closePlugin("Imported " + SPECS.length + " editable screens");
-})();
+  figma.ui.postMessage({ type: "done", index, name: spec.name, total: spec.ops.length, frameId: frame.id });
+}
+
+figma.ui.onmessage = async (msg) => {
+  try {
+    if (msg.type === "import") {
+      await importScreen(msg.index, msg.skipImages);
+    } else if (msg.type === "close") {
+      figma.closePlugin();
+    }
+  } catch (e) {
+    figma.ui.postMessage({ type: "error", index: msg.index, message: e.message });
+  }
+};

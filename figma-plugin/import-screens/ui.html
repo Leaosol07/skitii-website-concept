@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      :root { --ink: #142c46; --teal: #17a9a0; --aqua: #e8f7f5; --slate: #536477; --line: #dde8e7; }
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 16px; font: 12px/1.5 Inter, -apple-system, "Segoe UI", sans-serif; color: var(--ink); }
+      h1 { margin: 0 0 2px; font-size: 15px; }
+      p.lead { margin: 0 0 12px; color: var(--slate); }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+      button { padding: 9px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; text-align: left; }
+      button:hover { border-color: var(--teal); }
+      button:disabled { opacity: 0.45; cursor: default; }
+      .wide { grid-column: 1 / -1; }
+      label.opt { display: flex; gap: 8px; align-items: center; margin: 12px 0; color: var(--slate); }
+      #log { margin-top: 12px; padding: 10px; min-height: 90px; max-height: 150px; overflow: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--aqua); font: 10px/1.55 ui-monospace, Menlo, Consolas, monospace; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <h1>Skitii editable screens</h1>
+    <p class="lead">Import one screen at a time. Each run is independent.</p>
+    <div class="grid" id="buttons"></div>
+    <label class="opt"><input type="checkbox" id="skipImages" /> Skip images (faster test run)</label>
+    <div id="log">Ready.</div>
+    <script>
+      const names = ["Homepage · Desktop", "Homepage · Mobile", "Concept B · Desktop", "Concept B · Mobile"];
+      const log = document.getElementById("log");
+      const buttons = document.getElementById("buttons");
+      const write = (line) => { log.textContent += "\n" + line; log.scrollTop = log.scrollHeight; };
+      names.forEach((name, index) => {
+        const b = document.createElement("button");
+        b.textContent = (index + 1) + " · " + name;
+        b.addEventListener("click", () => {
+          document.querySelectorAll("button").forEach((x) => (x.disabled = true));
+          log.textContent = "Importing " + name + "…";
+          parent.postMessage({ pluginMessage: { type: "import", index, skipImages: document.getElementById("skipImages").checked } }, "*");
+        });
+        buttons.appendChild(b);
+      });
+      window.onmessage = (event) => {
+        const msg = event.data.pluginMessage;
+        if (!msg) return;
+        if (msg.type === "progress") write(msg.done + " / " + msg.total + " layers");
+        else if (msg.type === "done") { write("DONE: " + msg.name + " (" + msg.total + " layers) · " + msg.frameId); document.querySelectorAll("button").forEach((x) => (x.disabled = false)); }
+        else if (msg.type === "error") { write("ERROR: " + msg.message); document.querySelectorAll("button").forEach((x) => (x.disabled = false)); }
+      };
+    </script>
+  </body>
+</html>
