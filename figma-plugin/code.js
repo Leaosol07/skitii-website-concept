@@ -11,16 +11,16 @@ const hexOf = (c) =>
   '#' + [c.r, c.g, c.b].map((v) => Math.round(v * 255).toString(16).padStart(2, '0')).join('').toUpperCase();
 
 function annotationFor(name) {
-  if (name.startsWith('Home / Hero · Desktop')) return 'Hero only · designed at 1440 · illustrative console, not clinical data.';
-  if (name.startsWith('Home / Hero · Mobile')) return 'Hero only · 390 px mobile layout.';
-  if (name.startsWith('How it works · Desktop')) return 'Sense → Adapt → Record tabs; Sense panel shown.';
-  if (name.startsWith('How it works · Mobile')) return '390 px; tabs collapse into a horizontal stepper.';
+  if (name.startsWith('Home / Hero · Desktop')) return 'Hero only · designed at 1440 · illustrative console, not clinical data. Console card colour #0E2338 is not a design token (nearest: ink-900 #0B1F33).';
+  if (name.startsWith('Home / Hero · Mobile')) return 'Hero only · 390 px mobile layout. Console card colour #0E2338 is not a design token (nearest: ink-900 #0B1F33).';
+  if (name.startsWith('How it works · Desktop')) return 'Sense → Adapt → Record tabs; only the Sense state is shown. Adapt and Record states live on the website (see the reference capture).';
+  if (name.startsWith('How it works · Mobile')) return '390 px; tabs collapse into a stepper. Only the Sense state is shown; Adapt and Record states are on the website.';
   if (name.startsWith('Concept B / Hero · Desktop')) return 'Alternative hero composition, same identity and components.';
-  if (name.startsWith('Concept B / Hero · Mobile')) return '390 px alternative hero.';
-  if (name.startsWith('Homepage · Sections 01–05 · Desktop')) return 'In the room → founders → clinical → partners → FAQ → contact → footer. Native layers.';
-  if (name.startsWith('Homepage · Sections 01–05 · Mobile')) return '390 px stack of the same sections.';
-  if (name.startsWith('Capture / Homepage · Desktop')) return 'Exact render of the deployed site at 1440 (1425 content width).';
-  if (name.startsWith('Capture / Homepage · Mobile')) return 'Exact render of the deployed site at 390 px.';
+  if (name.startsWith('Concept B / Hero · Mobile')) return '390 px alternative hero. The lead copy is shortened in this frame; the website uses the full sentence.';
+  if (name.startsWith('Homepage · Sections 01–05 · Desktop')) return 'In the room → founders → clinical → partners → FAQ → contact → footer. Native layers. FAQ answers are collapsed by default and contact success/error states are not shown; see the reference capture.';
+  if (name.startsWith('Homepage · Sections 01–05 · Mobile')) return '390 px stack of the same sections. FAQ answers and contact states are not shown; see the reference capture.';
+  if (name.startsWith('Capture / Homepage · Desktop')) return 'Exact render of the deployed site at 1440 (1425 content width). Authoritative for pixels.';
+  if (name.startsWith('Capture / Homepage · Mobile')) return 'Exact render of the deployed site at 390 px. Authoritative for pixels.';
   if (name.startsWith('Capture / Concept B')) return 'Exact render of the concept B page.';
   if (name.startsWith('Capture / Website audit')) return 'The audit page itself; printable to PDF.';
   if (name.startsWith('Cover')) return 'Skitii Website Concept — UI/UX & frontend assessment, December 2026. Source of truth: the deployed website.';
