@@ -343,6 +343,82 @@ async function makeSubmissionPage() {
   return log;
 }
 
+async function useCapturesAsFinal() {
+  const log = { renamed: [], moved: [], errors: [] };
+  const pageByName = (prefix) => figma.root.children.find((p) => p.name.startsWith(prefix));
+  const screens = pageByName("01");
+  const assets = pageByName("03");
+  if (!screens || !assets) return { error: "Pages 01 and 03 are required" };
+
+  try {
+    await figma.setCurrentPageAsync(screens);
+    const children = [...figma.currentPage.children];
+    const captures = children.filter((n) => n.type === "FRAME" && n.name.includes("Capture / "));
+    const natives = children.filter((n) => n.type === "FRAME" && (n.name.startsWith("FINAL · ") || n.name.startsWith("WORKING · ")));
+
+    // 1. The exact captures become FINAL.
+    for (const c of captures) {
+      const base = c.name.replace(/^(FINAL|REFERENCE) · /, "").replace("Capture / ", "").trim();
+      const isAudit = /audit/i.test(base);
+      c.name = "FINAL · " + base + (isAudit ? " (document)" : " (exact)");
+      log.renamed.push(c.name);
+    }
+
+    // 2. Move the native reconstructions to the assets page as WORKING specs.
+    if (natives.length) {
+      await figma.setCurrentPageAsync(assets);
+      const target = figma.currentPage;
+      target.name = "03 · Assets & working specs";
+      let yDesktop = 1200;
+      let yMobile = 1200;
+      for (const n of natives) {
+        const node = await figma.getNodeByIdAsync(n.id);
+        if (!node) continue;
+        target.appendChild(node);
+        const base = node.name.replace(/^(FINAL|WORKING) · /, "");
+        node.name = "WORKING · " + base;
+        if (node.width > 700) {
+          node.x = 0;
+          node.y = yDesktop;
+          yDesktop += node.height + 100;
+        } else {
+          node.x = 1560;
+          node.y = yMobile;
+          yMobile += node.height + 100;
+        }
+        log.moved.push(node.name);
+      }
+      if (!target.children.some((c) => c.name === "Working specs · heading")) {
+        await figma.loadFontAsync({ family: "Inter", style: "Semi Bold" });
+        const heading = figma.createText();
+        heading.fontName = { family: "Inter", style: "Semi Bold" };
+        heading.fontSize = 16;
+        heading.characters = "WORKING SPECS · editable reconstructions (not final)";
+        heading.fills = [{ type: "SOLID", color: { r: 0.32, g: 0.39, b: 0.47 } }];
+        heading.name = "Working specs · heading";
+        target.appendChild(heading);
+        heading.x = 0;
+        heading.y = 1140;
+      }
+    }
+
+    // 3. Labels, heading and legend on the screens page.
+    await figma.setCurrentPageAsync(screens);
+    figma.currentPage.name = "01 · Final screens";
+    for (const n of figma.currentPage.children) {
+      if (n.type !== "TEXT") continue;
+      if (n.name.startsWith("REFERENCE · ")) n.name = n.name.replace(/^REFERENCE · /, "FINAL · ");
+      if (n.name.startsWith("REFERENCE CAPTURES")) n.name = "FINAL SCREENS · exact website renders (locked)";
+      if (n.name === "File map · legend") {
+        n.characters = "FILE MAP\n\nFINAL - exact renders of the deployed website (this page).\nWORKING - editable reconstructions of the UI (page 03), useful for specs but partial.\nDESIGN SYSTEM - tokens, styles, components (page 02).\n\nLive site: https://leaosol07.github.io/skitii-website-concept/";
+      }
+    }
+  } catch (e) {
+    log.errors.push(e.message);
+  }
+  return log;
+}
+
 async function verifyHandoff() {
   const pageByName = (prefix) => figma.root.children.find((p) => p.name.startsWith(prefix));
   const ds = pageByName("02");
@@ -381,6 +457,8 @@ figma.ui.onmessage = async (msg) => {
       figma.ui.postMessage({ type: 'result', action: 'organise', payload: await organiseForHandoff() });
     } else if (msg.type === 'submission') {
       figma.ui.postMessage({ type: 'result', action: 'submission', payload: await makeSubmissionPage() });
+    } else if (msg.type === 'captures-final') {
+      figma.ui.postMessage({ type: 'result', action: 'captures-final', payload: await useCapturesAsFinal() });
     } else if (msg.type === 'verify') {
       figma.ui.postMessage({ type: 'result', action: 'verify', payload: await verifyHandoff() });
     } else if (msg.type === 'link-color') {
